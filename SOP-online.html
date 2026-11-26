@@ -20,6 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <style>
   /* ✏️ AMAN DIUBAH SENDIRI: seluruh palet warna & font tema situs.
      Ganti kode warnanya aja (hex/rgba), nama variabel (--navy-deep dkk)
@@ -259,16 +260,46 @@
   .id-box h4{font-size:11.5px;margin:0 0 6px;text-transform:uppercase;letter-spacing:.3px;}
   .id-box ol{margin:0;padding-left:18px;font-size:11px;line-height:1.5;}
   .id-box p{margin:0;font-size:11px;line-height:1.5;white-space:pre-line;}
-  .sig-space{min-height:42px;display:flex;align-items:center;justify-content:center;padding:4px 0;}
+  .sig-space{min-height:48px;display:flex;align-items:center;justify-content:center;padding:6px 0;}
   .tte-stamp{
-    display:flex;align-items:center;gap:6px;
-    border:1.4px dashed #1F3A5F;border-radius:5px;
-    padding:5px 9px;font-size:9.5px;line-height:1.35;color:var(--ink);
-    max-width:190px;text-align:left;
+    display:inline-flex;align-items:center;gap:8px;
+    border:1.4px dashed #1F3A5F;border-radius:6px;
+    padding:6px 9px;font-size:9px;line-height:1.35;color:var(--ink);
+    max-width:255px;text-align:left;background:#fff;
   }
+  .tte-stamp .tte-qr{
+    width:54px;height:54px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+    background:#fff;border-radius:3px;padding:1px;
+  }
+  .tte-stamp .tte-qr svg{width:52px;height:52px;display:block;}
   .tte-stamp .lock{font-size:14px;line-height:1;}
-  .tte-stamp b{display:block;font-size:9.5px;}
-  .tte-stamp .code{font-family:monospace;color:var(--muted);word-break:break-all;}
+  .tte-stamp b{display:block;font-size:9.2px;color:#0F2D4F;}
+  .tte-stamp .tte-signer{font-weight:600;color:#1F3A5F;margin-top:1px;}
+  .tte-stamp .code{font-family:monospace;color:var(--muted);word-break:break-all;font-size:8.5px;margin-top:1px;}
+
+  /* Multi-Aktor checkbox pills di form langkah */
+  .multi-aktor-wrap{margin-top:8px; margin-bottom:6px;}
+  .multi-aktor-pills{display:flex; flex-wrap:wrap; gap:6px; margin-top:4px;}
+  .multi-aktor-pill{
+    display:inline-flex !important; align-items:center; gap:5px;
+    margin:0 !important; padding:4px 10px; border-radius:999px; cursor:pointer;
+    font-size:12px !important; font-weight:500 !important;
+    border:1px solid var(--border, rgba(15,45,79,.22)); background:#fff; color:var(--ink);
+    transition:border-color .15s ease, background .15s ease;
+  }
+  .multi-aktor-pill input{width:auto !important; margin:0 !important; accent-color:#1F3A5F;}
+  .multi-aktor-pill:has(input:checked){
+    border-color:#B07D16; background:#FDF7E7; font-weight:700 !important;
+  }
+  .mode-bar-actions{display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+  .btn-cetak-mode{
+    display:inline-flex; align-items:center; gap:6px;
+    padding:7px 14px; border-radius:999px; border:1px solid var(--gold);
+    background:linear-gradient(135deg, var(--gold-soft), var(--gold));
+    color:#081B33; font-family:inherit; font-size:.78rem; font-weight:700; cursor:pointer;
+    transition:transform .15s ease, filter .15s ease;
+  }
+  .btn-cetak-mode:hover{transform:translateY(-1px); filter:brightness(1.04);}
 
 
 
@@ -379,9 +410,60 @@
   .cx.conn{
     width:16px; height:13px; clip-path:polygon(50% 0%,100% 38%,82% 100%,18% 100%,0% 38%);
     display:flex; align-items:center; justify-content:center;
-    color:#fff; font-size:7.5px; font-weight:700; background:var(--teal-700); line-height:1;
+    color:#fff; font-size:7.5px; font-weight:700; background:var(--cx); line-height:1;
   }
   .cx.conn.t{background:#a5432f;}
+  /* ===== MODE PRATINJAU: SOP-AP (Permenpan RB 35/2012) | Mendagri (Permendagri 52/2011) =====
+     Data isian sama; yang beda hanya cara menyusun halaman. Mode disimpan di localStorage terpisah dari draft. */
+  .mode-bar{margin-top:32px;}
+  .mode-bar + .preview-stack{margin-top:14px;}
+  .mode-hint{font-size:.72rem; color:var(--muted); margin-top:8px;}
+  #pratinjau[data-mode="ap"] #prevMendagri{display:none;}
+  #prevCoverAp{order:0;}   /* di layar cover paling atas; di HTML & cetak juga paling awal */
+  #pratinjau[data-mode="mendagri"] #prevCoverAp{display:none;}   /* mode Mendagri punya cover sendiri */
+  #pratinjau[data-mode="mendagri"] #prevBagan, #pratinjau[data-mode="mendagri"] #prevIdentitas{display:none;}
+  #prevMendagri .paper-scroll{margin-top:20px;}
+  /* halaman judul Mendagri */
+  .paper.md-cover{height:180mm; padding:0; display:flex; align-items:center; justify-content:center; box-sizing:border-box;}
+  /* baris penomoran kolom (1..n) di bawah judul kolom tabel uraian prosedur */
+  table.bagan thead tr.numrow th{font-weight:400; font-size:9px; padding:2px 1px;}
+  /* daftar simbol */
+  /* halaman judul Permendagri (Lampiran II, butir 1): bingkai tipis, identitas instansi di atas, judul SOP di tengah-bawah; tanpa logo */
+  .md-cover-inner{width:calc(100% - 24mm); height:calc(100% - 24mm); border:1.4px solid #444; display:flex; flex-direction:column; align-items:center; text-align:center; padding:0 14mm; box-sizing:border-box;}
+  .md-c-top{margin-top:22mm; display:flex; flex-direction:column; gap:3px;}
+  .md-c-inst{font-size:19px; font-weight:700; text-transform:uppercase; letter-spacing:.4px;}
+  .md-c-unit{font-size:16px; font-weight:700; text-transform:uppercase;}
+  .md-c-mid{margin-top:34mm; display:flex; flex-direction:column; gap:6px;}
+  .md-c-sop{font-size:15px; font-weight:700; letter-spacing:.6px;}
+  .md-c-judul{font-size:19px; font-weight:700; line-height:1.3; text-transform:uppercase; max-width:200mm;}
+  /* informasi prosedur: logo di kiri, nama satuan kerja di sebelahnya (Lampiran II, butir 2) */
+  #mdInfoArea .id-top .id-kop{flex-direction:row; justify-content:flex-start; gap:16px; padding:10px 18px;}
+  #mdInfoArea .md-kop-teks{flex:1; display:flex; flex-direction:column; gap:4px; text-align:center;}
+  /* blok tanda tangan di lembar akhir bagan alir (Mendagri) */
+  .md-ttd{margin-top:18px; display:flex; justify-content:flex-end; break-inside:avoid; page-break-inside:avoid;}
+  .md-ttd-box{min-width:74mm; text-align:center; font-size:12px; line-height:1.4;}
+  .md-ttd-box .sig-space{min-height:20mm;}
+  /* bentuk simbol di pratinjau Mendagri: terminator = persegi panjang bersudut tumpul, proses = persegi panjang,
+     konektor halaman berbeda = segilima runcing ke bawah (sesuai gambar Lampiran II butir 4) */
+  #mdUraianArea .shape.mulai, #mdUraianArea .shape.selesai{border-radius:7px;}
+  #mdUraianArea .shape.proses{border-radius:0;}
+  #mdUraianArea .cx.conn{clip-path:none; background:none; isolation:isolate; padding-bottom:3px; box-sizing:border-box;}
+  #mdUraianArea .cx.conn::before{content:''; position:absolute; inset:0; background:var(--cx); clip-path:polygon(0 0,100% 0,100% 58%,50% 100%,0 58%); z-index:-1;}
+  /* simbol tambahan Permendagri (dokumen, penggandaan dokumen, arsip manual, file) — digambar dengan SVG;
+     di pratinjau SOP-AP otomatis tampil sebagai kotak proses biasa */
+  .shape{--shape-fill:#DFE7F1; --shape-line:var(--ink);}
+  .shape.svgshape{position:relative; background:none; border:none;}
+  .shape.svgshape svg{position:absolute; left:0; top:0; width:100%; height:100%; overflow:visible;}
+  .shape.svgshape svg path{fill:var(--shape-fill); stroke:var(--shape-line); stroke-width:1.4; stroke-linejoin:round;}
+  .shape.svgshape svg path.ln{fill:none;}
+  .shape.svgshape span{position:relative; z-index:1;}
+  .shape.dokumen{width:40px; height:28px;} .shape.dokumen span{margin-top:-4px;}
+  .shape.penggandaan{width:44px; height:32px;} .shape.penggandaan span{margin:2px 0 0 -2px;}
+  .shape.arsip{width:36px; height:28px;} .shape.arsip span{margin-top:-8px;}
+  .shape.file{width:44px; height:26px;} .shape.file span{margin-left:-3px;}
+  /* konektor lingkaran (jalur "Tidak" ber-konektor, khusus Mendagri) & kepala panah menunjuk ke kanan */
+  .cx.circ{width:18px; height:18px; box-sizing:border-box; border:1.4px solid var(--cx); border-radius:50%; background:#fff; color:var(--cx); display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:700; line-height:1;}
+  .cx.ar{width:0; height:0; background:none; border:0 solid transparent; border-top-width:4.2px; border-bottom-width:4.2px; border-left:8.4px solid var(--cx);}
   /* pemisah antar-halaman bagan alir: di layar berupa garis putus + label; di cetak jadi pemotong halaman murni */
   .page-sep{display:flex; align-items:center; gap:8px; margin:22px 0; color:var(--stone-600); font-size:10.5px;}
   .page-sep::before,.page-sep::after{content:''; flex:1; border-top:1px dashed var(--stone-300);}
@@ -425,6 +507,11 @@
     .page-sep::before,.page-sep::after{content:none;}
     .page-sep span{display:none;}
     .paper h3,.paper .sub-title{break-after:avoid; page-break-after:avoid;}
+    /* mode Mendagri: halaman judul & informasi prosedur masing-masing 1 halaman; judul bagian tidak ikut tercetak */
+    .mode-bar{display:none !important;}
+    #prevMendagri .paper-scroll{margin-top:0;}
+    #apCoverWrap, #mdCoverWrap, #mdInfoWrap{page-break-after:always; break-after:page;}
+    #mdInfoArea > h3, #mdInfoArea > .sub-title{display:none !important;}
   }
 </style>
 </head>
@@ -512,12 +599,22 @@
                   <option value="keputusan">Keputusan</option>
                   <option value="mulai">Mulai</option>
                   <option value="selesai">Selesai</option>
+                  <optgroup label="Simbol tambahan (hanya tampil di pratinjau Mendagri)">
+                    <option value="dokumen">Dokumen</option>
+                    <option value="penggandaan">Penggandaan Dokumen</option>
+                    <option value="arsip">Arsip Manual</option>
+                    <option value="file">File (data)</option>
+                  </optgroup>
                 </select>
               </div>
               <div>
-                <label>Pelaksana</label>
-                <select id="fPelaksana"></select>
+                <label>Pelaksana Utama</label>
+                <select id="fPelaksana" onchange="renderPelaksanaTambahan()"></select>
               </div>
+            </div>
+            <div id="pelaksanaTambahanWrap" class="multi-aktor-wrap">
+              <label>Pelaksana Bersama / Tambahan <span style="opacity:.7;font-weight:400;">(opsional — tampil multi-aktor di pratinjau Mendagri)</span></label>
+              <div id="fPelaksanaTambahanList" class="multi-aktor-pills"></div>
             </div>
             <div><label>Kelengkapan</label><input type="text" id="fKelengkapan"></div>
             <div><label>Waktu</label><input type="text" id="fWaktu" placeholder="30 Detik"></div>
@@ -530,6 +627,7 @@
             <div id="tidakWrap" style="display:none;">
               <label>Jika "Tidak", kembali ke langkah nomor</label>
               <select id="fTidakTarget"></select>
+              <label style="display:flex;align-items:center;gap:6px;font-weight:400;margin-top:8px;"><input type="checkbox" id="fKonektor" style="width:auto;margin:0;"> Gambar jalur "Tidak" dengan konektor lingkaran <span style="opacity:.7;">(hanya pratinjau Mendagri)</span></label>
             </div>
             <label>Keterangan (opsional)</label>
             <input type="text" id="fKet">
@@ -568,11 +666,12 @@
           <h3 class="fh">Logo Instansi</h3>
           <div id="logoPreviewWrap"></div>
           <input type="file" id="inpLogoFile" accept="image/png,image/jpeg,image/webp,image/svg+xml" onchange="onLogoFileChange(event)">
-          <div style="display:flex;gap:6px;margin-top:6px;">
+          <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;">
             <button class="btn btn-outline btn-small" onclick="jadikanLogoDefault()">Jadikan Default</button>
+            <button class="btn btn-outline btn-small" onclick="resetLogoDefault()">Reset Logo Inhu</button>
             <button class="btn btn-outline btn-small" onclick="hapusLogo()">Hapus</button>
           </div>
-          <div class="hint-box">Logo "default" otomatis terpakai setiap kali membuat Proyek Baru, jadi tidak perlu upload ulang tiap SOP.</div>
+          <div class="hint-box">Secara bawaan memakai Logo Kabupaten Indragiri Hulu. OPD tetap dapat mengunggah logo sendiri dan menjadikannya default.</div>
 
           <h3 class="fh">Pengesahan</h3>
           <label>Jabatan yang mengesahkan</label>
@@ -596,8 +695,8 @@
 
         <div>
           <h3 class="fh">Dasar Hukum</h3>
-          <div class="hint-box">Poin 1 &amp; 2 otomatis: Permendagri No. 52/2011 dan Permenpan RB No. 35/2012 tentang SOP. Isikan poin ke-3 dst di bawah.</div>
-          <label>Poin ke-3 dan seterusnya (satu poin per baris)</label>
+          <div class="hint-box">Isikan dasar hukum yang berkaitan dengan judul SOP. Tidak ada poin otomatis.</div>
+          <label>Dasar hukum (satu poin per baris)</label>
           <textarea id="taDasarHukum" oninput="renderAll()" rows="4" placeholder="Peraturan Menteri Kesehatan Nomor ... tentang ..."></textarea>
 
           <h3 class="fh">Kualifikasi Pelaksana</h3>
@@ -622,12 +721,26 @@
 </section>
 
 <!-- ===== SECTION 2: PRATINJAU (Bagan Alir & Identitas SOP) ===== -->
-<section class="section-penjelasan" id="pratinjau">
+<section class="section-penjelasan" id="pratinjau" data-mode="ap">
   <img class="ornamen-atas" src="images/putik-cengkeh-atas.png" alt="" aria-hidden="true">
   <img class="ornamen-bawah" src="images/putik-cengkeh-bawah.png" alt="" aria-hidden="true">
   <div class="penjelasan-wrap">
+    <div class="mode-bar">
+      <div class="mode-bar-actions">
+        <div class="chip-row" role="tablist" aria-label="Mode pratinjau">
+          <button class="chip mode-btn active" id="modeBtnAp" type="button" role="tab" aria-selected="true" onclick="setPreviewMode('ap')">Pratinjau SOP-AP (PermenPAN-RB)</button>
+          <button class="chip mode-btn" id="modeBtnMendagri" type="button" role="tab" aria-selected="false" onclick="setPreviewMode('mendagri')">Pratinjau Mendagri</button>
+        </div>
+        <button class="btn-cetak-mode" id="btnCetakMode" type="button" onclick="cetakSemua()">Cetak PDF — Format SOP-AP</button>
+      </div>
+      <div class="mode-hint">Cukup isi data 1 kali — hasil otomatis tersedia dalam format <b>PermenPAN-RB No. 35/2012 (SOP-AP)</b> dan <b>Permendagri No. 52/2011</b> (mendukung multi-aktor per langkah).</div>
+    </div>
     <div id="printWrap" class="preview-stack">
       <!-- urutan di HTML = urutan cetak (identitas dulu, lalu bagan alir); di layar bagan alir ditampilkan lebih dulu lewat CSS order -->
+      <div id="prevCoverAp">
+        <div class="preview-toolbar"><div class="jd">Pratinjau lembar cover</div></div>
+        <div class="paper-scroll" id="apCoverWrap"><div class="paper md-cover" id="apCoverArea"></div></div>
+      </div>
       <div id="prevIdentitas">
         <div class="preview-toolbar"><div class="jd">Pratinjau lembar identitas SOP</div></div>
         <div class="paper-scroll"><div class="paper" id="identitasPaperArea"></div></div>
@@ -635,6 +748,12 @@
       <div id="prevBagan">
         <div class="preview-toolbar"><div class="jd">Pratinjau bagan alir — garis konektor digambar otomatis sesuai posisi kolom pelaksana</div></div>
         <div class="paper-scroll"><div class="paper" id="paperArea"></div></div>
+      </div>
+      <div id="prevMendagri">
+        <div class="preview-toolbar"><div class="jd">Pratinjau format Permendagri No. 52/2011 — halaman judul, informasi prosedur, uraian prosedur, dan simbol</div></div>
+        <div class="paper-scroll" id="mdCoverWrap"><div class="paper md-cover" id="mdCoverArea"></div></div>
+        <div class="paper-scroll" id="mdInfoWrap"><div class="paper" id="mdInfoArea"></div></div>
+        <div class="paper-scroll"><div class="paper" id="mdUraianArea"></div></div>
       </div>
     </div>
   </div>
@@ -682,15 +801,13 @@ let steps = [];
 let idCounter = 1;
 let editingId = null;   // id langkah yang sedang diedit (null = form dalam mode "Tambah Langkah")
 let logoDataUrl = null;
+let logoRemoved = false;
 let useESign = false;
 
 const DRAFT_KEY = 'sopap_draft_v1';
 const DEFAULT_LOGO_KEY = 'sopap_default_logo_v1';
 
-const dasarHukumDefault = [
-  "Peraturan Menteri Dalam Negeri Nomor 52 Tahun 2011 tentang Standar Operasional Prosedur di Lingkungan Pemerintah Provinsi dan Kabupaten/Kota",
-  "Peraturan Menteri Pendayagunaan Aparatur Negara dan Reformasi Birokrasi Nomor 35 Tahun 2012 tentang Pedoman Penyusunan Standar Operasional Prosedur Administrasi Pemerintahan"
-];
+const dasarHukumDefault = [];   // dikosongkan: SOP hanya memuat dasar hukum yang berkaitan dengan judul SOP (hasil diskusi tim verifikasi SOP)
 
 function cetakSemua(){
   renderAll();
@@ -712,7 +829,9 @@ function renderPelaksanaTags(){
   pelaksanaList.forEach((p,i)=>{
     const tag = document.createElement('div');
     tag.className='tag';
-    tag.innerHTML = `<span>${escapeHtml(p)}</span><button onclick="hapusPelaksana(${i})">&times;</button>`;
+    const kiri = i>0 ? `<button onclick="geserPelaksana(${i},-1)" title="Geser ke kiri (urutan kolom di bagan)">&lsaquo;</button>` : '';
+    const kanan = i<pelaksanaList.length-1 ? `<button onclick="geserPelaksana(${i},1)" title="Geser ke kanan (urutan kolom di bagan)">&rsaquo;</button>` : '';
+    tag.innerHTML = `${kiri}<span>${escapeHtml(p)}</span>${kanan}<button onclick="hapusPelaksana(${i})" title="Hapus">&times;</button>`;
     wrap.appendChild(tag);
   });
   renderPelaksanaSelect();
@@ -735,11 +854,41 @@ function hapusPelaksana(i){
   renderPelaksanaTags();
   renderAll();
 }
+// geser urutan kolom pelaksana (Permendagri: dari jabatan tertinggi ke terendah; SOP-AP: menurut urutan kegiatan)
+function geserPelaksana(i, d){
+  const j = i + d;
+  if(j<0 || j>=pelaksanaList.length) return;
+  [pelaksanaList[i], pelaksanaList[j]] = [pelaksanaList[j], pelaksanaList[i]];
+  renderPelaksanaTags();
+  renderAll();
+}
 function renderPelaksanaSelect(){
   const sel = document.getElementById('fPelaksana');
   const cur = sel.value;
   sel.innerHTML = pelaksanaList.map(p=>`<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join('');
   if(cur && pelaksanaList.includes(cur)) sel.value = cur;
+  renderPelaksanaTambahan();
+}
+function getPelaksanaTambahanTerpilih(){
+  const wrap = document.getElementById('fPelaksanaTambahanList');
+  if(!wrap) return [];
+  const utama = document.getElementById('fPelaksana').value;
+  return Array.from(wrap.querySelectorAll('input[type="checkbox"]:checked'))
+    .map(cb => cb.value)
+    .filter(v => v && v !== utama && pelaksanaList.includes(v));
+}
+function renderPelaksanaTambahan(selectedArr){
+  const wrap = document.getElementById('fPelaksanaTambahanList');
+  const box = document.getElementById('pelaksanaTambahanWrap');
+  if(!wrap || !box) return;
+  const utama = document.getElementById('fPelaksana').value;
+  const prev = Array.isArray(selectedArr) ? selectedArr : getPelaksanaTambahanTerpilih();
+  const kandidat = pelaksanaList.filter(p => p !== utama);
+  box.style.display = kandidat.length ? 'block' : 'none';
+  wrap.innerHTML = kandidat.map(p => {
+    const chk = prev.includes(p) ? ' checked' : '';
+    return `<label class="multi-aktor-pill"><input type="checkbox" value="${escapeHtml(p)}"${chk}><span>${escapeHtml(p)}</span></label>`;
+  }).join('');
 }
 
 // ---------- Step form ----------
@@ -764,6 +913,8 @@ function kosongkanFormLangkah(){
   document.getElementById('fKet').value='';
   document.getElementById('fTipe').value='proses';
   document.getElementById('fTidakTarget').value='';
+  const kk = document.getElementById('fKonektor'); if(kk) kk.checked = false;
+  renderPelaksanaTambahan([]);
   toggleTidakField();
 }
 // ganti tampilan form antara mode "Tambah" dan mode "Edit"
@@ -789,12 +940,14 @@ function editLangkah(id){
   document.getElementById('fTipe').value = s.tipe;
   renderPelaksanaSelect();
   document.getElementById('fPelaksana').value = pelaksanaList.includes(s.pelaksana) ? s.pelaksana : (pelaksanaList[0] || '');
+  renderPelaksanaTambahan(Array.isArray(s.pelaksanaTambahan) ? s.pelaksanaTambahan : []);
   document.getElementById('fKelengkapan').value = s.kelengkapan;
   document.getElementById('fWaktu').value = s.waktu;
   document.getElementById('fOutput').value = s.output;
   document.getElementById('fKet').value = s.ket;
   toggleTidakField();
   document.getElementById('fTidakTarget').value = s.tidakTarget ? String(s.tidakTarget) : '';
+  const kk = document.getElementById('fKonektor'); if(kk) kk.checked = !!s.konektor;
   tampilkanModeForm();
   renderListLangkah();
   const f = document.getElementById('fKegiatan');
@@ -813,19 +966,22 @@ function tambahLangkah(){
   if(!kegiatan){ alert('Isi kegiatan terlebih dahulu.'); return; }
   const tipe = document.getElementById('fTipe').value;
   const pelaksana = document.getElementById('fPelaksana').value;
+  const pelaksanaTambahan = getPelaksanaTambahanTerpilih();
   const kelengkapan = document.getElementById('fKelengkapan').value.trim();
   const waktu = document.getElementById('fWaktu').value.trim();
   const output = document.getElementById('fOutput').value.trim();
   const ket = document.getElementById('fKet').value.trim();
   const tidakVal = tipe==='keputusan' ? document.getElementById('fTidakTarget').value : '';
   const tidakTarget = tidakVal ? parseInt(tidakVal,10) : null;
+  const kk = document.getElementById('fKonektor');
+  const konektor = tipe==='keputusan' && !!(kk && kk.checked);
 
   if(editingId!==null){
     // mode edit: perbarui langkah di tempat (id & urutan tetap, rujukan "Tidak" dari langkah lain tidak putus)
     const s = steps.find(x=>x.id===editingId);
     if(s){
-      Object.assign(s, {kegiatan, tipe, pelaksana, kelengkapan, waktu, output, ket,
-                        tidakTarget: (tidakTarget && tidakTarget!==s.id) ? tidakTarget : null});
+      Object.assign(s, {kegiatan, tipe, pelaksana, pelaksanaTambahan, kelengkapan, waktu, output, ket,
+                        tidakTarget: (tidakTarget && tidakTarget!==s.id) ? tidakTarget : null, konektor});
     }
     editingId = null;
     kosongkanFormLangkah();
@@ -834,7 +990,7 @@ function tambahLangkah(){
     return;
   }
 
-  steps.push({ id: uid(), kegiatan, tipe, pelaksana, kelengkapan, waktu, output, ket, tidakTarget });
+  steps.push({ id: uid(), kegiatan, tipe, pelaksana, pelaksanaTambahan, kelengkapan, waktu, output, ket, tidakTarget, konektor });
 
   kosongkanFormLangkah();
   renderAll();
@@ -864,20 +1020,22 @@ function renderListLangkah(){
   }
   wrap.innerHTML = steps.map((s,i)=>{
     const cls = (s.tipe==='keputusan' ? 'keputusan' : '') + (s.id===editingId ? ' editing' : '');
-    const tipeLabel = {proses:'Proses',keputusan:'Keputusan',mulai:'Mulai',selesai:'Selesai'}[s.tipe];
+    const tipeLabel = {proses:'Proses',keputusan:'Keputusan',mulai:'Mulai',selesai:'Selesai',dokumen:'Dokumen',penggandaan:'Penggandaan Dokumen',arsip:'Arsip Manual',file:'File'}[s.tipe] || 'Proses';
     let tidakInfo = '';
     if(s.tipe==='keputusan' && s.tidakTarget){
       const t = steps.find(x=>x.id===s.tidakTarget);
       const tIdx = steps.findIndex(x=>x.id===s.tidakTarget);
-      if(t) tidakInfo = ` · Tidak → langkah ${tIdx+1}`;
+      if(t) tidakInfo = ` · Tidak → langkah ${tIdx+1}${s.konektor ? ' (konektor)' : ''}`;
     }
+    const tambahan = Array.isArray(s.pelaksanaTambahan) ? s.pelaksanaTambahan.filter(p => p && p !== s.pelaksana && pelaksanaList.includes(p)) : [];
+    const pelaksanaLabel = tambahan.length ? `${s.pelaksana} + ${tambahan.join(', ')}` : s.pelaksana;
     return `
       <div class="step-card ${cls}">
         <div class="meta">
           <div>
             <span class="no">Langkah ${i+1} · ${tipeLabel}</span>
             <p>${escapeHtml(s.kegiatan)}</p>
-            <span class="sub">${escapeHtml(s.pelaksana)}${tidakInfo}</span>
+            <span class="sub">${escapeHtml(pelaksanaLabel)}${tidakInfo}</span>
           </div>
           <div class="step-actions">
             <button onclick="editLangkah(${s.id})" title="Edit">&#9998;</button>
@@ -932,7 +1090,27 @@ function switchTab(name){
 function pecah(str){
   return escapeHtml(String(str==null ? '' : str).replace(/\//g, '/\u200B'));
 }
-const SHAPE_DIM = { proses:{w:40,h:22}, keputusan:{w:45.25,h:45.25}, mulai:{w:52,h:24}, selesai:{w:52,h:24} };
+const SHAPE_DIM = { proses:{w:40,h:22}, keputusan:{w:45.25,h:45.25}, mulai:{w:52,h:24}, selesai:{w:52,h:24},
+                    dokumen:{w:40,h:28}, penggandaan:{w:44,h:32}, arsip:{w:36,h:28}, file:{w:44,h:26} };
+// simbol tambahan Permendagri 52/2011 — di pratinjau SOP-AP otomatis dianggap "proses" (SOP-AP hanya mengenal 5 simbol)
+const TIPE_TAMBAHAN = ['dokumen','penggandaan','arsip','file'];
+function tipeEfektif(s, mode){ return (mode!=='md' && TIPE_TAMBAHAN.includes(s.tipe)) ? 'proses' : s.tipe; }
+// dokumen = persegi panjang dengan sisi bawah bergelombang
+function pDok(x,y,w,h){ return `M${x} ${y} H${x+w} V${y+h-3} Q${x+w*.75} ${y+h-9} ${x+w/2} ${y+h-3} T${x} ${y+h-3} Z`; }
+function shapeHtml(tipe, label, attr){
+  const a = attr ? ' '+attr : '';
+  const svgs = {
+    dokumen: `<path d="${pDok(1,1,38,24)}"/>`,
+    penggandaan: `<path d="${pDok(7,1,36,21)}"/><path d="${pDok(4,4,36,21)}"/><path d="${pDok(1,7,36,21)}"/>`,
+    arsip: `<path d="M1 1 H35 L18 27 Z"/>`,
+    file: `<path d="M9 1 H38 A5 12 0 0 1 38 25 H9 A5 12 0 0 1 9 1 Z"/><path class="ln" d="M38 1 A5 12 0 0 0 38 25"/>`
+  };
+  if(svgs[tipe]){
+    const d = SHAPE_DIM[tipe];
+    return `<div class="shape svgshape ${tipe}"${a}><svg viewBox="0 0 ${d.w} ${d.h}" preserveAspectRatio="none" aria-hidden="true">${svgs[tipe]}</svg><span>${label}</span></div>`;
+  }
+  return `<div class="shape ${tipe}"${a}><span>${label}</span></div>`;
+}
 const JOG_BAWAH = 4;     // tinggi garis belok mendatar dari batas bawah baris (px)
 
 // ===== Potongan halaman bagan alir (kertas dikunci A4 lanskap) =====
@@ -961,7 +1139,27 @@ function colgroupHtml(){
     <col style="width:10%;"><col style="width:7%;"><col style="width:11%;"><col style="width:7%;">
   </colgroup>`;
 }
-function theadHtml(colHeaders){
+function theadHtmlMd(colHeaders){
+  const nP = pelaksanaList.length, nKol = nP + 6;
+  const nomor = Array.from({length:nKol}, (_,i)=>`<th class="sub">${i+1}</th>`).join('');
+  return `<thead>
+    <tr>
+      <th colspan="2" rowspan="2">Uraian Prosedur</th>
+      <th colspan="${nP}">Pelaksana</th>
+      <th colspan="3">Mutu Baku</th>
+      <th rowspan="2">Ket</th>
+    </tr>
+    <tr>
+      ${colHeaders}
+      <th class="sub">Persyaratan/&#8203;Kelengkapan</th>
+      <th class="sub">Waktu</th>
+      <th class="sub">Output</th>
+    </tr>
+    <tr class="numrow">${nomor}</tr>
+  </thead>`;
+}
+function theadHtml(colHeaders, mode){
+  if(mode==='md') return theadHtmlMd(colHeaders);
   return `<thead>
     <tr>
       <th rowspan="2" class="sub">No</th>
@@ -978,17 +1176,37 @@ function theadHtml(colHeaders){
     </tr>
   </thead>`;
 }
-function rowHtml(s,i,ov,nP){
+function semuaPelaksanaOf(s, mode){
+  const list = [];
+  if(s.pelaksana && pelaksanaList.includes(s.pelaksana)) list.push(s.pelaksana);
+  if(mode==='md' && Array.isArray(s.pelaksanaTambahan)){
+    s.pelaksanaTambahan.forEach(p=>{
+      if(p && pelaksanaList.includes(p) && !list.includes(p)) list.push(p);
+    });
+  }
+  return list;
+}
+function rowHtml(s,i,ov,nP,mode){
+  const aktifPelaksana = semuaPelaksanaOf(s, mode);
   const pelaksanaCells = pelaksanaList.map((p,k)=>{
-    if(s.pelaksana!==p) return `<td class="pelaksana-cell">${ov[i][k+2]}</td>`;
-    const shapeClass = SHAPE_DIM[s.tipe] ? s.tipe : 'proses';
+    if(!aktifPelaksana.includes(p)) return `<td class="pelaksana-cell">${ov[i][k+2]}</td>`;
+    const te = tipeEfektif(s, mode);
+    const shapeClass = SHAPE_DIM[te] ? te : 'proses';
     const label = (s.tipe==='mulai') ? 'Mulai' : (s.tipe==='selesai') ? 'Selesai' : String(i+1);
     return `<td class="pelaksana-cell" data-step-id="${s.id}">
       <div class="shape-wrap">
-        <div class="shape ${shapeClass}" data-shape-id="${s.id}"><span>${label}</span></div>
+        ${shapeHtml(shapeClass, label, 'data-shape-id="'+s.id+'"')}
       </div>${ov[i][k+2]}
     </td>`;
   }).join('');
+  // Di mode SOP-AP (PermenPAN-RB 35/2012), simbol tetap 1 di Pelaksana Utama; aktor bersama dicatat di Keterangan
+  const extraActors = (mode!=='md' && Array.isArray(s.pelaksanaTambahan))
+    ? s.pelaksanaTambahan.filter(p => p && p !== s.pelaksana && pelaksanaList.includes(p))
+    : [];
+  let ketText = s.ket || '';
+  if(extraActors.length && !ketText.toLowerCase().includes('bersama:')){
+    ketText = (ketText ? ketText + ' ' : '') + `(Bersama: ${extraActors.join(', ')})`;
+  }
   return `<tr${s.tipe==='keputusan' ? ' class="dec"' : ''}>
     <td class="no-cell">${i+1}${ov[i][0]}</td>
     <td class="kegiatan-cell">${pecah(s.kegiatan)}${ov[i][1]}</td>
@@ -996,19 +1214,19 @@ function rowHtml(s,i,ov,nP){
     <td class="mb">${pecah(s.kelengkapan)}${ov[i][2+nP]}</td>
     <td class="mb">${pecah(s.waktu)}${ov[i][3+nP]}</td>
     <td class="mb">${pecah(s.output)}${ov[i][4+nP]}</td>
-    <td class="mb">${pecah(s.ket)}${ov[i][5+nP]}</td>
+    <td class="mb">${pecah(ketText)}${ov[i][5+nP]}</td>
   </tr>`;
 }
 // lintasan pengukuran: render judul+thead+semua baris (tanpa konektor — konektor hanya lapisan absolut,
 // tidak mempengaruhi tinggi) di lebar kertas A4 sesungguhnya, supaya pembungkusan teks & tinggi baris
 // yang terukur sama persis dengan hasil cetak.
-function ukurTinggiBagan(judul, unit, nomor, colHeaders, rowsHtmlArr){
+function ukurTinggiBagan(judul, unit, nomor, colHeaders, rowsHtmlArr, mode){
   const { w:CW } = ukuranHalamanPx();
   const probe = document.createElement('div');
   probe.className = 'paper';
   probe.style.cssText = `position:fixed;left:-99999px;top:0;visibility:hidden;pointer-events:none;margin:0;width:${CW}px;padding:0;border:none;min-width:0;max-width:none;box-shadow:none;`;
-  probe.innerHTML = `<h3>BAGAN ALIR SOP</h3><div class="sub-title">${escapeHtml(judul)}${unit?' — '+escapeHtml(unit):''}${nomor?' · No. '+escapeHtml(nomor):''}</div>
-    <table class="bagan">${colgroupHtml()}${theadHtml(colHeaders)}<tbody>${rowsHtmlArr.join('')}</tbody></table>`;
+  probe.innerHTML = `<h3>${mode==='md' ? 'URAIAN PROSEDUR' : 'BAGAN ALIR SOP'}</h3><div class="sub-title">${escapeHtml(judul)}${unit?' — '+escapeHtml(unit):''}${nomor?' · No. '+escapeHtml(nomor):''}</div>
+    <table class="bagan">${colgroupHtml()}${theadHtml(colHeaders, mode)}<tbody>${rowsHtmlArr.join('')}</tbody></table>`;
   document.body.appendChild(probe);
   const table = probe.querySelector('table');
   const theadH = table.tHead.getBoundingClientRect().height;
@@ -1031,15 +1249,15 @@ function paginasiBagan(headingH, theadH, rowH){
   return pageOf;
 }
 
-function bangunKonektor(nCols, pageOf){
+function bangunKonektor(nCols, pageOf, mode){
   const nRows = steps.length, last = nCols-1;
   const ov = Array.from({length:nRows}, ()=>Array(nCols).fill(''));
-  const dim = s => SHAPE_DIM[s.tipe] || SHAPE_DIM.proses;
+  const dim = s => SHAPE_DIM[tipeEfektif(s,mode)] || SHAPE_DIM.proses;
   const kolom = kolomOf;
   const box = (cls, style, txt) => `<b class="cx ${cls}" style="${style}">${txt||''}</b>`;
   const pent = (cls, style, num) => `<b class="cx conn ${cls}" style="${style}">${num}</b>`;
   const beda = (x,y) => pageOf && pageOf[x]!==pageOf[y];
-  let noSambung = 0;
+  let noSambung = 0, hurufKon = 0;
   // segilima keluar (dasar halaman ini) & masuk (puncak halaman berikutnya) — Off-Page Connector,
   // Permenpan RB No. 35/2012, dipakai hanya saat panah semestinya melintasi batas halaman cetak
   const PENT = 13;   // tinggi segilima (px) — dipakai untuk menghitung sisa ruang garis panah di sisi masuk
@@ -1110,6 +1328,32 @@ function bangunKonektor(nCols, pageOf){
       masuk(j,ct,noSambung,dim(steps[j]).h,'t');
       return;
     }
+    if(mode==='md' && s.konektor){
+      // Permendagri: jalur "Tidak" digambar dengan konektor lingkaran (satu halaman) — lingkaran berhuruf di sisi
+      // keputusan dan lingkaran berhuruf sama di sisi langkah tujuan, tanpa garis panjang melintasi kolom.
+      // Lingkaran ditaruh di kanan bentuk; untuk kolom pelaksana paling kanan, di kiri (supaya tidak menimpa kolom Mutu Baku).
+      const huruf = String.fromCharCode(65 + (hurufKon++ % 26));
+      const circ = (style) => `<b class="cx circ t" style="${style}">${huruf}</b>`;
+      if(cs<lastP){
+        ov[i][cs] += box('h t', `left:calc(50% + ${ws/2}px);width:12px;top:calc(50% - .7px)`);
+        ov[i][cs] += circ(`left:calc(50% + ${ws/2+12}px);top:calc(50% - 9px)`);
+        ov[i][cs] += box('lbl t', `left:calc(50% + ${ws/2+2}px);top:calc(50% - 25px)`, 'Tidak');
+      } else {
+        ov[i][cs] += box('h t', `right:calc(50% + ${ws/2}px);width:12px;top:calc(50% - .7px)`);
+        ov[i][cs] += circ(`right:calc(50% + ${ws/2+12}px);top:calc(50% - 9px)`);
+        ov[i][cs] += box('lbl t', `right:calc(50% + ${ws/2+2}px);top:calc(50% - 25px);text-align:right`, 'Tidak');
+      }
+      if(ct<lastP){
+        ov[j][ct] += circ(`left:calc(50% + ${wt/2+22}px);top:calc(50% - 9px)`);
+        ov[j][ct] += box('h t', `left:calc(50% + ${wt/2+10}px);width:12px;top:calc(50% - .7px)`);
+        ov[j][ct] += box('al t', `left:calc(50% + ${wt/2+2}px);top:calc(50% - 4.2px)`);
+      } else {
+        ov[j][ct] += circ(`right:calc(50% + ${wt/2+22}px);top:calc(50% - 9px)`);
+        ov[j][ct] += box('h t', `right:calc(50% + ${wt/2+10}px);width:12px;top:calc(50% - .7px)`);
+        ov[j][ct] += box('ar t', `right:calc(50% + ${wt/2+2}px);top:calc(50% - 4.2px)`);
+      }
+      return;
+    }
     const mid = 'top:calc(50% - .7px)', naik = j<i;
     // keluar dari sisi kanan keputusan
     if(cs<lastP){
@@ -1135,20 +1379,41 @@ function bangunKonektor(nCols, pageOf){
     }
     ov[j][ct] += box('al t', `left:calc(50% + ${wt/2+2}px);top:calc(50% - 4.2px)`);
   });
+  // jalur horizontal penghubung multi-aktor (khusus mode Mendagri, bila 1 langkah dikerjakan >1 pelaksana)
+  if(mode==='md'){
+    steps.forEach((s,i)=>{
+      const aktif = semuaPelaksanaOf(s, mode);
+      if(aktif.length < 2) return;
+      const cols = aktif.map(p => pelaksanaList.indexOf(p) + 2).filter(c => c >= 2).sort((x,y)=>x-y);
+      if(cols.length < 2) return;
+      const wHalf = dim(s).w / 2;
+      const midY = 'top:calc(50% - .7px)';
+      for(let idx=0; idx<cols.length-1; idx++){
+        const c1 = cols[idx], c2 = cols[idx+1];
+        ov[i][c1] += box('h', `left:calc(50% + ${wHalf}px);right:0;${midY}`);
+        for(let c=c1+1; c<c2; c++) ov[i][c] += box('h', `left:0;right:0;${midY}`);
+        ov[i][c2] += box('h', `left:0;right:calc(50% + ${wHalf}px);${midY}`);
+      }
+    });
+  }
+
   return ov;
 }
 
-function renderPaper(){
-  const paper = document.getElementById('paperArea');
+function renderPaper(mode){
+  const md = (mode==='md');   // 'md' = tabel uraian prosedur format Mendagri; lainnya = bagan alir SOP-AP
+  const judulBagian = md ? 'URAIAN PROSEDUR' : 'BAGAN ALIR SOP';
+  const paper = document.getElementById(md ? 'mdUraianArea' : 'paperArea');
+  if(!paper) return;
   const judul = document.getElementById('inpJudul').value.trim() || '(Judul SOP belum diisi)';
   const unit = document.getElementById('inpUnit').value.trim();
   const nomor = document.getElementById('inpNomor').value.trim();
 
   if(steps.length===0){
     paper.innerHTML = `
-      <h3>BAGAN ALIR SOP</h3>
+      <h3>${judulBagian}</h3>
       <div class="sub-title">${escapeHtml(judul)}${unit ? ' — '+escapeHtml(unit):''}</div>
-      <div class="empty-state">Tambahkan langkah di panel kiri untuk melihat bagan alir terbentuk otomatis di sini.</div>`;
+      <div class="empty-state">Tambahkan langkah di panel kiri untuk melihat ${md ? 'uraian prosedur' : 'bagan alir'} terbentuk otomatis di sini.</div>`;
     return;
   }
 
@@ -1159,35 +1424,119 @@ function renderPaper(){
   // lintasan 1: ukur tinggi tiap baris di lebar kertas A4 sesungguhnya (tanpa konektor — konektor cuma
   // lapisan absolut, tidak mempengaruhi tinggi) untuk menentukan di baris mana halaman akan terpotong
   const ovKosong = Array.from({length:steps.length}, ()=>Array(nCols).fill(''));
-  const rowsUkur = steps.map((s,i)=>rowHtml(s,i,ovKosong,nP));
-  const { headingH, theadH, rowH } = ukurTinggiBagan(judul, unit, nomor, colHeaders, rowsUkur);
+  const rowsUkur = steps.map((s,i)=>rowHtml(s,i,ovKosong,nP,mode));
+  const { headingH, theadH, rowH } = ukurTinggiBagan(judul, unit, nomor, colHeaders, rowsUkur, mode);
   const pageOf = paginasiBagan(headingH, theadH, rowH);
   const totalHalaman = pageOf[pageOf.length-1] + 1;
 
   // lintasan 2: bangun konektor sesungguhnya — kalau bagan lebih dari 1 halaman, panah yang melintasi
   // batas halaman diganti simbol segilima (Off-Page Connector, Permenpan RB No. 35/2012)
-  const ov = bangunKonektor(nCols, totalHalaman>1 ? pageOf : null);
-  const rows = steps.map((s,i)=>rowHtml(s,i,ov,nP));
+  const ov = bangunKonektor(nCols, totalHalaman>1 ? pageOf : null, mode);
+  const rows = steps.map((s,i)=>rowHtml(s,i,ov,nP,mode));
 
   const tablesHtml = [];
   for(let p=0;p<totalHalaman;p++){
     const rowsHalIni = rows.filter((_,i)=>pageOf[i]===p).join('');
     tablesHtml.push(`${p>0 ? `<div class="page-sep"><span>Bersambung ke halaman ${p+1}</span></div>` : ''}
-      <table class="bagan"${p===0?' id="baganTable"':''}>
+      <table class="bagan"${p===0 ? ' id="'+(md?'mdBaganTable':'baganTable')+'"' : ''}>
         ${colgroupHtml()}
-        ${theadHtml(colHeaders)}
+        ${theadHtml(colHeaders, mode)}
         <tbody>${rowsHalIni}</tbody>
       </table>`);
   }
 
   paper.innerHTML = `
-    <h3>BAGAN ALIR SOP</h3>
+    <h3>${judulBagian}</h3>
     <div class="sub-title">${escapeHtml(judul)}${unit ? ' — '+escapeHtml(unit):''}${nomor ? ' · No. '+escapeHtml(nomor):''}</div>
-    <div class="diagram-container" id="diagramContainer">
+    <div class="diagram-container" id="${md ? 'mdDiagramContainer' : 'diagramContainer'}">
       ${tablesHtml.join('')}
     </div>
   `;
 }
+
+// ===== Mode pratinjau: SOP-AP (Permenpan RB 35/2012) | Mendagri (Permendagri 52/2011) =====
+// Data isian sama untuk kedua mode; yang beda hanya cara menyusun halaman. Mode tersimpan di localStorage
+// terpisah dari draft & .csv. Tahap 1: halaman judul, informasi prosedur, uraian prosedur, daftar simbol.
+let previewMode = 'ap';
+const PREVIEW_MODE_KEY = 'sopap_preview_mode_v1';
+function bacaModeTersimpan(){ try{ return localStorage.getItem(PREVIEW_MODE_KEY)==='mendagri' ? 'mendagri' : 'ap'; }catch(e){ return 'ap'; } }
+function terapkanModeUI(){
+  const pr = document.getElementById('pratinjau');
+  if(pr) pr.setAttribute('data-mode', previewMode);
+  [['modeBtnAp','ap'],['modeBtnMendagri','mendagri']].forEach(([id,m])=>{
+    const b = document.getElementById(id); if(!b) return;
+    b.classList.toggle('active', previewMode===m);
+    b.setAttribute('aria-selected', previewMode===m ? 'true' : 'false');
+  });
+  const btnCetak = document.getElementById('btnCetakMode');
+  if(btnCetak){
+    btnCetak.textContent = previewMode==='mendagri'
+      ? 'Cetak PDF — Format Mendagri'
+      : 'Cetak PDF — Format SOP-AP';
+  }
+}
+function setPreviewMode(mode){
+  previewMode = (mode==='mendagri') ? 'mendagri' : 'ap';
+  try{ localStorage.setItem(PREVIEW_MODE_KEY, previewMode); }catch(e){}
+  terapkanModeUI();
+  renderAll();
+}
+// halaman judul: logo, instansi, unit, "STANDAR OPERASIONAL PROSEDUR (SOP)", judul
+function renderCover(){
+  const judul = document.getElementById('inpJudul').value.trim() || '(Judul SOP belum diisi)';
+  const instansi = document.getElementById('inpInstansi').value.trim() || 'Nama Instansi';
+  const unit = document.getElementById('inpUnit').value.trim() || 'Nama Unit / UPTD';
+  const html = `<div class="md-cover-inner">
+    <div class="md-c-top"><div class="md-c-inst">${escapeHtml(instansi)}</div><div class="md-c-unit">${escapeHtml(unit)}</div></div>
+    <div class="md-c-mid"><div class="md-c-sop">STANDAR OPERASIONAL PROSEDUR (SOP)</div><div class="md-c-judul">${escapeHtml(judul)}</div></div></div>`;
+  // lembar cover dipakai di kedua mode pratinjau (SOP-AP dan Mendagri)
+  ['apCoverArea','mdCoverArea'].forEach(id => { const el = document.getElementById(id); if(el) el.innerHTML = html; });
+}
+// informasi prosedur: isinya sama dengan lembar identitas SOP-AP, hanya istilahnya mengikuti Permendagri
+// (Tanggal Efektif -> Tanggal Pengesahan, Judul SOP -> Nama SOP)
+function renderMdInfo(){
+  const src = document.getElementById('identitasPaperArea'), el = document.getElementById('mdInfoArea');
+  if(!src || !el) return;
+  // isi sama dengan lembar identitas SOP-AP; istilah label mengikuti Lampiran II Permendagri 52/2011
+  el.innerHTML = src.innerHTML
+    .replace('LEMBAR IDENTITAS SOP', 'INFORMASI PROSEDUR')
+    .replace('>Nomor SOP<', '>Nomor Standar Operasional Prosedur<')
+    .replace('>Tanggal Pembuatan<', '>Tgl Pembuatan<')
+    .replace('>Tanggal Revisi<', '>Tgl Revisi<')
+    .replace('>Tanggal Efektif<', '>Tgl Pengesahan<')
+    .replace('>Disahkan oleh<', '>Disahkan Oleh<')
+    .replace('>Judul SOP<', '>Nama Standar Operasional Prosedur<');
+  // kop: logo di kiri, nama instansi/unit di sebelahnya
+  const kop = el.querySelector('.id-kop');
+  if(kop){
+    const teks = document.createElement('div'); teks.className = 'md-kop-teks';
+    [...kop.children].filter(c=>c.tagName==='DIV').forEach(d=>teks.appendChild(d));
+    kop.appendChild(teks);
+  }
+  // Permendagri: sel "Disahkan Oleh" hanya memuat nama jabatan; blok tanda tangan ada di lembar akhir bagan alir
+  const jab = document.getElementById('inpDisahkanJabatan').value.trim();
+  const lab = [...el.querySelectorAll('td.label')].find(c => c.textContent.trim()==='Disahkan Oleh');
+  if(lab && lab.nextElementSibling) lab.nextElementSibling.innerHTML = jab ? escapeHtml(jab) : '<span style="color:var(--muted);">Belum diisi</span>';
+  renderMdTtd();
+}
+// blok tanda tangan di akhir bagan alir (jabatan, ruang tanda tangan / stempel TTE, nama, NIP) — dipasang ulang tiap render
+function renderMdTtd(){
+  const src = document.getElementById('identitasPaperArea'), host = document.getElementById('mdUraianArea');
+  if(!src || !host) return;
+  const lama = document.getElementById('mdTtd'); if(lama) lama.remove();
+  if(steps.length===0) return;
+  const jab = document.getElementById('inpDisahkanJabatan').value.trim();
+  const nama = document.getElementById('inpDisahkanNama').value.trim();
+  const nip = document.getElementById('inpDisahkanNip').value.trim();
+  if(!jab && !nama && !nip) return;
+  const lab = [...src.querySelectorAll('td.label')].find(c => c.textContent.trim()==='Disahkan oleh');
+  const isi = (lab && lab.nextElementSibling) ? lab.nextElementSibling.innerHTML : '';
+  host.insertAdjacentHTML('beforeend', `<div class="md-ttd" id="mdTtd"><div class="md-ttd-box">${isi}</div></div>`);
+}
+function renderMendagri(){
+  renderPaper('md');
+}
+// daftar simbol (hanya simbol yang bisa digambar mesin ini; segilima hanya muncul kalau bagan > 1 halaman)
 
 // ---------- Lembar Identitas rendering ----------
 function renderIdentitas(){
@@ -1215,9 +1564,38 @@ function renderIdentitas(){
 
   const tteKode = document.getElementById('inpTteKode').value.trim();
   const ttePenyelenggara = document.getElementById('inpTtePenyelenggara').value.trim();
-  const sigInner = useESign
-    ? `<div class="tte-stamp"><span class="lock">&#128274;</span><div><b>Ditandatangani secara elektronik</b>${ttePenyelenggara ? escapeHtml(ttePenyelenggara) : 'Tanda Tangan Elektronik'}${tteKode ? `<div class="code">${escapeHtml(tteKode)}</div>` : ''}</div></div>`
-    : `<span style="color:var(--muted);font-size:10px;"></span>`;
+
+  function buatQrSvgTte(payload){
+    if(typeof qrcode === 'undefined') return '';
+    try{
+      const qr = qrcode(0, 'M');
+      qr.addData(payload);
+      qr.make();
+      return qr.createSvgTag({ scalable: true, margin: 1 });
+    }catch(e){ return ''; }
+  }
+
+  let sigInner = `<span style="color:var(--muted);font-size:10px;"></span>`;
+  if(useESign){
+    const qrLines = [
+      'DOKUMEN SOP DITANDATANGANI SECARA ELEKTRONIK',
+      instansi ? `Instansi: ${instansi}` : '',
+      unit ? `Unit: ${unit}` : '',
+      `SOP: ${judul}`,
+      nomor && nomor !== '-' ? `Nomor: ${nomor}` : '',
+      tglEfektif && tglEfektif !== '-' ? `Tanggal: ${tglEfektif}` : '',
+      jabatan ? `Jabatan: ${jabatan}` : '',
+      nama ? `Pejabat: ${nama}` : '',
+      nip ? `NIP: ${nip}` : '',
+      tteKode ? `Sertifikat TTE: ${tteKode}` : '',
+      ttePenyelenggara ? `Penyelenggara: ${ttePenyelenggara}` : ''
+    ].filter(Boolean).join('\n');
+    const qrSvg = buatQrSvgTte(qrLines);
+    const visualMark = qrSvg
+      ? `<div class="tte-qr" aria-label="QR Code TTE">${qrSvg}</div>`
+      : `<span class="lock">&#128274;</span>`;
+    sigInner = `<div class="tte-stamp">${visualMark}<div><b>Ditandatangani secara elektronik</b>${ttePenyelenggara ? escapeHtml(ttePenyelenggara) : 'Tanda Tangan Elektronik'}${nama ? `<div class="tte-signer">${escapeHtml(nama)}</div>` : ''}${tteKode ? `<div class="code">${escapeHtml(tteKode)}</div>` : ''}</div></div>`;
+  }
   const disahkanCell = (jabatan||nama||nip)
     ? `<div>${jabatan?escapeHtml(jabatan):''}</div><div class="sig-space">${sigInner}</div><div>${nama?escapeHtml(nama):''}</div><div>${nip?'NIP '+escapeHtml(nip):''}</div>`
     : `<span style="color:var(--muted);">Belum diisi</span>`;
@@ -1249,24 +1627,35 @@ function renderIdentitas(){
       <div class="id-box"><h4>Pencatatan dan Pendataan</h4><p>${textOrEmpty(pencatatan)}</p></div>
     </div>
   `;
+  if(previewMode==='mendagri') renderMdInfo();
 }
 
 function renderAll(){
   renderListLangkah();
-  renderPaper();
+  renderCover();
+  if(previewMode==='mendagri') renderMendagri(); else renderPaper();
   refreshTidakTargetOptions();
-  renderIdentitas();
+  renderIdentitas();   // juga memperbarui Informasi Prosedur Mendagri bila mode itu aktif
   autosaveDraft();
 }
 
-// ---------- Logo (base64, disimpan langsung di state — tanpa server) ----------
+// ---------- Logo (default bawaan Logo Inhu kecil; OPD tetap bisa ganti/upload) ----------
+const BUILTIN_DEFAULT_LOGO = 'images/logo inhu kecil.png';
 function getDefaultLogo(){
-  try{ return localStorage.getItem(DEFAULT_LOGO_KEY) || null; }catch(e){ return null; }
+  try{ return localStorage.getItem(DEFAULT_LOGO_KEY) || BUILTIN_DEFAULT_LOGO; }catch(e){ return BUILTIN_DEFAULT_LOGO; }
 }
 function setDefaultLogo(dataUrl){
   try{ localStorage.setItem(DEFAULT_LOGO_KEY, dataUrl); }catch(e){
     alert('Gagal menyimpan logo default (mungkin ukuran file terlalu besar).');
   }
+}
+function resetLogoDefault(){
+  try{ localStorage.removeItem(DEFAULT_LOGO_KEY); }catch(e){}
+  logoRemoved = false;
+  logoDataUrl = BUILTIN_DEFAULT_LOGO;
+  const inp = document.getElementById('inpLogoFile'); if(inp) inp.value = '';
+  renderLogoPreview();
+  renderAll();
 }
 function renderLogoPreview(){
   const wrap = document.getElementById('logoPreviewWrap');
@@ -1316,6 +1705,7 @@ async function onLogoFileChange(e){
   try{
     const hasil = await kecilkanLogo(await fileToDataUrl(file), file.type);
     if(!hasil){ alert('File itu tidak bisa dibaca sebagai gambar. Pakai file PNG, JPG, WebP, atau SVG.'); e.target.value=''; return; }
+    logoRemoved = false;
     logoDataUrl = hasil;
     renderLogoPreview();
     renderAll();
@@ -1324,6 +1714,7 @@ async function onLogoFileChange(e){
   }
 }
 function hapusLogo(){
+  logoRemoved = true;
   logoDataUrl = null;
   renderLogoPreview();
   renderAll();
@@ -1354,6 +1745,7 @@ function collectState(){
     disahkanNama: document.getElementById('inpDisahkanNama').value,
     disahkanNip: document.getElementById('inpDisahkanNip').value,
     logoDataUrl: logoDataUrl || null,
+    logoRemoved: !!logoRemoved,
     useESign: !!useESign,
     tteKode: document.getElementById('inpTteKode').value,
     ttePenyelenggara: document.getElementById('inpTtePenyelenggara').value,
@@ -1419,7 +1811,8 @@ function applyState(data){
   document.getElementById('taPeralatan').value = data.peralatan || '';
   document.getElementById('taPeringatan').value = data.peringatan || '';
   document.getElementById('taPencatatan').value = data.pencatatan || '';
-  logoDataUrl = data.logoDataUrl || getDefaultLogo();
+  logoRemoved = !!data.logoRemoved;
+  logoDataUrl = logoRemoved ? null : (data.logoDataUrl || getDefaultLogo());
   renderLogoPreview();
   useESign = !!data.useESign;
   document.getElementById('chkUseESign').checked = useESign;
@@ -1452,6 +1845,7 @@ function proyekBaru(){
   kosongkanFormLangkah();
   tampilkanModeForm();
 
+  logoRemoved = false;
   logoDataUrl = getDefaultLogo();
 
   const el = document.getElementById('draftStatus');
@@ -1498,7 +1892,8 @@ function buildCsv(){
   ].forEach(f=>{ out += csvRow(['META', f, state[f] || '']); });
   out += csvRow(['META','pelaksanaList', pelaksanaList.join('|')]);
   steps.forEach(s=>{
-    out += csvRow(['STEP', s.id, s.kegiatan, s.tipe, s.pelaksana, s.kelengkapan, s.waktu, s.output, s.ket, s.tidakTarget||'']);
+    const extra = Array.isArray(s.pelaksanaTambahan) ? s.pelaksanaTambahan.join('|') : '';
+    out += csvRow(['STEP', s.id, s.kegiatan, s.tipe, s.pelaksana, s.kelengkapan, s.waktu, s.output, s.ket, s.tidakTarget||'', s.konektor ? '1' : '', extra]);
   });
   return out;
 }
@@ -1541,9 +1936,11 @@ function applyCsvText(text){
     } else if(r[0]==='STEP'){
       newSteps.push({
         id: parseInt(r[1],10) || 0,
-        kegiatan: r[2]||'', tipe: ['proses','keputusan','mulai','selesai'].includes(r[3]) ? r[3] : 'proses', pelaksana: r[4]||'',
+        kegiatan: r[2]||'', tipe: ['proses','keputusan','mulai','selesai','dokumen','penggandaan','arsip','file'].includes(r[3]) ? r[3] : 'proses', pelaksana: r[4]||'',
+        pelaksanaTambahan: (r[11]||'').split('|').map(x=>x.trim()).filter(Boolean),
         kelengkapan: r[5]||'', waktu: r[6]||'', output: r[7]||'', ket: r[8]||'',
-        tidakTarget: r[9] ? parseInt(r[9],10) : null
+        tidakTarget: r[9] ? parseInt(r[9],10) : null,
+        konektor: r[10] === '1'
       });
     }
   });
@@ -1561,13 +1958,16 @@ function applyCsvText(text){
 
 // ---------- init ----------
 function initApp(){
+  previewMode = bacaModeTersimpan();
+  terapkanModeUI();
   if(!restoreDraft()){
     // tidak ada draft, atau draft rusak -> mulai dari tampilan awal yang bersih
     pelaksanaList = ["Petugas Pelaksana", "Kepala Unit"];
     steps = [];
     idCounter = 1;
     editingId = null;
-    logoDataUrl = getDefaultLogo();
+    logoRemoved = false;
+  logoDataUrl = getDefaultLogo();
     renderPelaksanaTags();
     renderAll();
   }
