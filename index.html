@@ -1191,6 +1191,13 @@ try {
           <span class="label">Pematangnira</span>
           <span class="sub">Kematangan Organisasi</span>
         </a>
+        <a class="app-node" href="https://ekatitah.vercel.app" title="EKATITAH" target="_blank" rel="noopener">
+          <div class="icon framed">
+            <img class="badge" alt="Logo EKATITAH" src="images/ekatitah.jpg">
+          </div>
+          <span class="label">EKATITAH</span>
+          <span class="sub">Evaluasi Kinerja Instansi</span>
+        </a>
       </div>
       </div>
     </div>
@@ -1259,6 +1266,16 @@ try {
                 <svg class="layanan-ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
               </div>
               <div class="layanan-desc">Layanan penilaian mandiri kematangan organisasi daerah, yang akan diverifikasi oleh Bagian Organisasi.</div>
+            </div>
+          </a>
+          <a class="layanan-card" href="#" id="lay-ekatitah">
+            <div class="layanan-icon" id="lay-icon-ekatitah"></div>
+            <div class="layanan-body">
+              <div class="layanan-name-row">
+                <div class="layanan-name">EKATITAH</div>
+                <svg class="layanan-ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </div>
+              <div class="layanan-desc">Layanan Evaluasi Kinerja Instansi Pemerintah meliputi Pembuatan Perjanjian Kinerja, Pohon Kinerja, dan Cascading — Penyusunan Rencana Aksi, Pengukuran Kinerja Triwulan, dan Monitoring Evaluasi.</div>
             </div>
           </a>
         </div>
@@ -2088,11 +2105,12 @@ try {
   cloneHeroIcon('MANDALA', 'lay-icon-mandala');
   cloneHeroIcon('Portal SOP', 'lay-icon-sop');
   cloneHeroIcon('Pematangnira', 'lay-icon-pematangnira');
+  cloneHeroIcon('EKATITAH', 'lay-icon-ekatitah');
 
   // href kartu Layanan Kinerja ikut href icon di hero (biar cuma diedit 1 tempat kalau URL app berubah)
-  ['Patuhdiri', 'MANDALA', 'Portal SOP', 'Pematangnira'].forEach((title, i) => {
+  ['Patuhdiri', 'MANDALA', 'Portal SOP', 'Pematangnira', 'EKATITAH'].forEach((title, i) => {
     const heroLink = document.querySelector(`a.app-node[title="${title}"]`);
-    const layIds = ['lay-patuhdiri', 'lay-mandala', 'lay-sop', 'lay-pematangnira'];
+    const layIds = ['lay-patuhdiri', 'lay-mandala', 'lay-sop', 'lay-pematangnira', 'lay-ekatitah'];
     const layLink = document.getElementById(layIds[i]);
     if (heroLink && layLink) {
       layLink.href = heroLink.getAttribute('href');
@@ -2209,13 +2227,14 @@ try {
     const sourceNodes = document.querySelectorAll('#appTrack .app-node');
     if (!bgTrack || !bgWindow || !sourceNodes.length) return;
 
-    const FILL_TITLES = ['Patuhdiri', 'MANDALA', 'Portal SOP', 'Pematangnira'];
+    const FILL_TITLES = ['Patuhdiri', 'MANDALA', 'Portal SOP', 'Pematangnira', 'EKATITAH'];
     const RAW_TITLES = [];
     const LAYANAN_CARD_BY_TITLE = {
       'Patuhdiri': 'lay-patuhdiri',
       'MANDALA': 'lay-mandala',
       'Portal SOP': 'lay-sop',
-      'Pematangnira': 'lay-pematangnira'
+      'Pematangnira': 'lay-pematangnira',
+      'EKATITAH': 'lay-ekatitah'
     };
 
     const slidesData = [];
