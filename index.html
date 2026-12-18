@@ -995,6 +995,152 @@ try {
     .kalender-modal .kalagenda-row{grid-template-columns:1fr; gap:20px;}
     .kalender-modal .agenda-scroll{max-height:none;}
   }
+
+  /* ===== MODAL GENERATOR KOP SURAT DINAS ===== */
+  button.layanan-card{
+    width:100%; text-align:left; cursor:pointer; font:inherit; color:inherit;
+    appearance:none; -webkit-appearance:none;
+  }
+  dialog.kop-modal{
+    width:min(1080px, calc(100dvw - 28px));
+    max-height:calc(100dvh - 36px);
+    margin:auto; padding:0;
+    background:var(--navy-mid); color:var(--ivory);
+    border:1px solid var(--glass-border); border-radius:22px;
+    box-shadow:0 30px 80px rgba(0,0,0,.55);
+    overflow-x:hidden; overflow-y:auto;
+  }
+  dialog.kop-modal:modal{overscroll-behavior:contain;}
+  dialog.kop-modal::backdrop{
+    background:rgba(4,12,24,.72);
+    backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px);
+    overflow:hidden;
+    overscroll-behavior:contain;
+  }
+  .kop-grid{
+    display:grid; grid-template-columns:1.02fr 1.18fr; gap:24px; align-items:start;
+  }
+  .kop-grid > *, .kop-form, .kop-preview-col, .kop-field, .kop-row-2 > *, .kop-row-3 > *{min-width:0;}
+  .kop-presets{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px;}
+  .kop-preset-btn{
+    padding:6px 11px; border-radius:999px; font-family:var(--font-body);
+    font-size:.74rem; font-weight:600; cursor:pointer;
+    background:var(--glass-fill); border:1px solid var(--glass-border); color:var(--ivory);
+    transition:border-color .15s ease, background .15s ease, color .15s ease;
+  }
+  .kop-preset-btn:hover, .kop-preset-btn.active{
+    background:var(--gold); border-color:var(--gold); color:var(--btn-ink);
+  }
+  .kop-form{display:flex; flex-direction:column; gap:11px;}
+  .kop-field{display:flex; flex-direction:column; gap:4px;}
+  .kop-field label{
+    font-size:.73rem; font-weight:700; color:var(--muted); letter-spacing:.02em;
+    display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;
+  }
+  .kop-field input[type="text"], .kop-field select{
+    width:100%; padding:9px 11px; border-radius:10px;
+    border:1px solid var(--glass-border); background:var(--glass-fill); color:var(--ivory);
+    font-family:var(--font-body); font-size:.82rem; outline:none;
+    transition:border-color .15s ease, box-shadow .15s ease;
+  }
+  .kop-field input[type="text"]:focus, .kop-field select:focus{
+    border-color:var(--gold); box-shadow:0 0 0 3px rgba(176,125,22,.18);
+  }
+  .kop-row-2{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+  .kop-row-3{display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;}
+  .kop-logo-bar{
+    display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+    padding:9px 11px; border-radius:10px;
+    background:var(--glass-fill); border:1px solid var(--glass-border);
+  }
+  .kop-logo-thumb{
+    width:32px; height:36px; object-fit:contain; flex-shrink:0;
+    background:#fff; border-radius:6px; padding:2px; border:1px solid #cbd5e1;
+  }
+  .kop-mini-btn{
+    padding:6px 10px; border-radius:8px; font-family:var(--font-body);
+    font-size:.74rem; font-weight:600; cursor:pointer;
+    background:var(--glass-fill-strong); border:1px solid var(--glass-border); color:var(--ivory);
+    transition:border-color .15s ease;
+  }
+  .kop-mini-btn:hover{border-color:var(--gold);}
+  .kop-preview-col{display:flex; flex-direction:column; gap:14px; position:sticky; top:0;}
+  .kop-paper-stage{
+    background:#E2E8F0; padding:16px; border-radius:14px; border:1px solid var(--glass-border);
+  }
+  .kop-paper{
+    background:#FFFFFF; color:#000000; border-radius:6px;
+    padding:22px 24px 26px; box-shadow:0 8px 24px rgba(0,0,0,.18);
+    font-family:Arial, Helvetica, sans-serif;
+  }
+  .kop-letterhead{
+    display:grid; grid-template-columns:64px 1fr; gap:12px; align-items:center;
+    padding-bottom:8px;
+    border-bottom:2.5px solid #000000;
+    position:relative;
+  }
+  .kop-letterhead.has-right-logo{
+    grid-template-columns:64px 1fr 64px;
+  }
+  .kop-lh-logo{display:flex; align-items:center; justify-content:center;}
+  .kop-lh-logo img{max-width:58px; max-height:66px; width:auto; height:auto; object-fit:contain; display:block;}
+  .kop-lh-logo-right{display:none;}
+  .kop-letterhead.has-right-logo .kop-lh-logo-right{display:flex;}
+  .kop-lh-text{text-align:center; color:#000000; line-height:1.18;}
+  .kop-lh-l1{font-size:11.6px; font-weight:400; letter-spacing:.02em; text-transform:uppercase;}
+  .kop-lh-l2{font-size:15.5px; font-weight:700; letter-spacing:.01em; text-transform:uppercase; margin-top:1px;}
+  .kop-lh-l1.is-12{font-size:10.3px;}
+  .kop-lh-l2.is-16{font-size:13.8px;}
+  .kop-lh-l1.is-15{font-size:12.8px;}
+  .kop-lh-l2.is-20{font-size:17.1px;}
+  .kop-lh-l3{font-size:12px; font-weight:700; text-transform:uppercase; margin-top:1px;}
+  .kop-lh-addr{font-size:8.6px; font-weight:400; margin-top:3px; line-height:1.32;}
+  .kop-body-skeleton{margin-top:22px; display:flex; flex-direction:column; gap:7px; opacity:.28;}
+  .kop-skel-line{height:6px; border-radius:3px; background:#0f172a;}
+  .kop-tnd-note{
+    font-size:.73rem; line-height:1.48; color:var(--muted);
+    background:var(--glass-fill); border:1px solid var(--glass-border);
+    border-radius:10px; padding:10px 12px;
+  }
+  .kop-tnd-note b{color:var(--ivory);}
+  .kop-actions{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+  .kop-btn-primary, .kop-btn-secondary{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    padding:12px 14px; border-radius:12px; cursor:pointer;
+    font-family:var(--font-body); font-size:.84rem; font-weight:700;
+    transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease, background .15s ease;
+  }
+  .kop-btn-primary{
+    background:var(--gold); border:1px solid var(--gold); color:var(--btn-ink);
+  }
+  .kop-btn-primary:hover{transform:translateY(-1px); box-shadow:0 8px 20px rgba(176,125,22,.32);}
+  .kop-btn-secondary{
+    background:var(--glass-fill); border:1px solid var(--glass-border); color:var(--ivory);
+  }
+  .kop-btn-secondary:hover{border-color:var(--gold); background:var(--glass-fill-strong); transform:translateY(-1px);}
+  .kop-btn-primary svg, .kop-btn-secondary svg{width:16px; height:16px; flex-shrink:0;}
+  .kop-status{font-size:.75rem; color:var(--gold-soft); min-height:1.1em; font-weight:600; overflow-wrap:anywhere; word-break:break-word;}
+  @media (max-width:860px){
+    .kop-grid{grid-template-columns:1fr; gap:18px;}
+    .kop-preview-col{position:static; order:-1;}
+    .kop-row-3{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:520px){
+    .kop-row-2, .kop-row-3, .kop-actions{grid-template-columns:1fr;}
+    .kop-paper-stage{padding:10px;}
+    .kop-paper{padding:16px 14px 20px;}
+    .kop-letterhead{grid-template-columns:48px 1fr; gap:8px;}
+    .kop-letterhead.has-right-logo{grid-template-columns:48px 1fr 48px;}
+    .kop-lh-logo img{max-width:44px; max-height:52px;}
+    .kop-lh-l1{font-size:9.6px;}
+    .kop-lh-l2{font-size:12.8px;}
+    .kop-lh-l1.is-12{font-size:8.6px;}
+    .kop-lh-l2.is-16{font-size:11.5px;}
+    .kop-lh-l1.is-15{font-size:10.5px;}
+    .kop-lh-l2.is-20{font-size:14px;}
+    .kop-lh-l3{font-size:10px;}
+    .kop-lh-addr{font-size:7.6px;}
+  }
   :root:has(> head > meta[name="color-scheme"][content="light"]) .doc-badge{
     color:#081B33 !important; background:#EBF1F8 !important; border-color:#94A3B8 !important;
   }
@@ -1321,6 +1467,18 @@ try {
               <div class="layanan-desc">Alat bantu penyusunan Standar Operasional Prosedur (SOP) perangkat daerah secara daring dan terstandar.</div>
             </div>
           </a>
+          <button type="button" class="layanan-card" id="lay-kop" aria-haspopup="dialog" aria-controls="kopModal">
+            <div class="layanan-icon prod-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="13" y2="13"/></svg>
+            </div>
+            <div class="layanan-body">
+              <div class="layanan-name-row">
+                <div class="layanan-name">Generator Kop Surat Dinas</div>
+                <svg class="layanan-ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="12" y2="16"/></svg>
+              </div>
+              <div class="layanan-desc">Buat Kop Naskah Dinas perangkat daerah sesuai Permendagri No. 1 Tahun 2023 dan unduh langsung sebagai DOCX siap pakai atau PNG resolusi tinggi.</div>
+            </div>
+          </button>
         </div>
       </div>
 
@@ -1364,6 +1522,176 @@ try {
         <div class="agenda-scroll" id="agendaScroll">
           <div class="agenda-empty">Memuat data…</div>
         </div>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<!-- ===== MODAL POP-UP: GENERATOR KOP SURAT DINAS (TND PERMENDAGRI 1/2023) ===== -->
+<dialog class="kop-modal" id="kopModal" closedby="any" aria-labelledby="kopModalTitle">
+  <div class="km-inner">
+    <div class="km-head">
+      <div>
+        <div class="eyebrow" style="margin-bottom:4px;">Layanan Produktivitas · Permendagri No. 1 Tahun 2023</div>
+        <h2 id="kopModalTitle">Generator Kop Surat Dinas</h2>
+      </div>
+      <button type="button" class="km-close" id="kopModalClose" aria-label="Tutup Generator Kop Surat Dinas">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="kop-grid">
+      <!-- Form Pengaturan -->
+      <div class="kop-form">
+        <div>
+          <div style="font-size:.73rem; font-weight:700; color:var(--muted); margin-bottom:6px;">Preset Cepat Perangkat Daerah</div>
+          <div class="kop-presets" id="kopPresets">
+            <button type="button" class="kop-preset-btn active" data-preset="setda">Sekretariat Daerah</button>
+            <button type="button" class="kop-preset-btn" data-preset="dinas">Dinas / Badan</button>
+            <button type="button" class="kop-preset-btn" data-preset="uptd">UPTD / Unit Kerja</button>
+            <button type="button" class="kop-preset-btn" data-preset="pendidikan">Satuan Pendidikan</button>
+            <button type="button" class="kop-preset-btn" data-preset="kecamatan">Kecamatan</button>
+          </div>
+        </div>
+
+        <div class="kop-field">
+          <label for="kopRatio">Skala Huruf Instansi : OPD <span style="font-weight:500;">Rasio 3 : 4 (TND)</span></label>
+          <select id="kopRatio">
+            <option value="13.5:18" selected>Standar — 13,5 pt : 18 pt (Rasio 3 : 4)</option>
+            <option value="12:16">Nama OPD Panjang — 12 pt : 16 pt (Rasio 3 : 4)</option>
+            <option value="15:20">Besar — 15 pt : 20 pt (Rasio 3 : 4)</option>
+          </select>
+        </div>
+
+        <div class="kop-field">
+          <label for="kopLine1">Baris 1 — Nama Instansi / Pemda <span style="font-weight:500;" id="kopL1Hint">Arial 13,5 pt</span></label>
+          <input type="text" id="kopLine1" value="PEMERINTAH KABUPATEN INDRAGIRI HULU">
+        </div>
+
+        <div class="kop-field">
+          <label for="kopLine2">Baris 2 — Nama Perangkat Daerah (OPD) <span style="font-weight:500;" id="kopL2Hint">Arial 18 pt Bold</span></label>
+          <input type="text" id="kopLine2" value="SEKRETARIAT DAERAH">
+        </div>
+
+        <div class="kop-field">
+          <label for="kopLine3">Baris 3 — UPTD / Satuan Pendidikan / Unit (Opsional) <span style="font-weight:500;">Arial 14 pt Bold</span></label>
+          <input type="text" id="kopLine3" value="" placeholder="Kosongkan jika tidak ada (mis. UPTD / SDN / SMPN ...)">
+        </div>
+
+        <div class="kop-field">
+          <label for="kopAlamat">Alamat Lengkap <span style="font-weight:500;">Arial 10 pt</span></label>
+          <input type="text" id="kopAlamat" value="Jalan Lintas Timur Sumatera, Pematang Reba, Rengat Barat, Indragiri Hulu, Riau 29351">
+        </div>
+
+        <div class="kop-row-2">
+          <div class="kop-field">
+            <label for="kopTelp">Telepon / Faksimile</label>
+            <input type="text" id="kopTelp" value="" placeholder="Contoh: (0769) 341001">
+          </div>
+          <div class="kop-field">
+            <label for="kopLaman">Laman (Website)</label>
+            <input type="text" id="kopLaman" value="www.inhukab.go.id" placeholder="www.inhukab.go.id">
+          </div>
+        </div>
+
+        <div class="kop-field">
+          <label for="kopPosel">Pos-el (Email Resmi)</label>
+          <input type="text" id="kopPosel" value="setda@inhukab.go.id" placeholder="opd@inhukab.go.id">
+        </div>
+
+        <div class="kop-row-3">
+          <div class="kop-field">
+            <label for="kopPaper">Kertas DOCX</label>
+            <select id="kopPaper">
+              <option value="F4" selected>F4 (215×330 mm)</option>
+              <option value="A4">A4 (210×297 mm)</option>
+            </select>
+          </div>
+          <div class="kop-field">
+            <label for="kopPlacement">Posisi DOCX</label>
+            <select id="kopPlacement">
+              <option value="header" selected>Header Hal. 1</option>
+              <option value="body">Badan Dokumen</option>
+            </select>
+          </div>
+          <div class="kop-field">
+            <label for="kopPngBg">Latar PNG</label>
+            <select id="kopPngBg">
+              <option value="white" selected>Putih (Siap Tempel)</option>
+              <option value="transparent">Transparan</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="kop-field">
+          <label>Logo Kiri — Lambang Daerah</label>
+          <div class="kop-logo-bar">
+            <img class="kop-logo-thumb" id="kopLogoThumb" src="images/logo inhu kecil.png" alt="Logo Kabupaten Indragiri Hulu">
+            <span style="font-size:.75rem; color:var(--muted); flex:1;" id="kopLogoLabel">Default: Lambang Kab. Indragiri Hulu</span>
+            <input type="file" id="kopLogoFile" accept="image/png,image/jpeg,image/webp" hidden>
+            <button type="button" class="kop-mini-btn" id="kopLogoUploadBtn">Ganti Logo</button>
+            <button type="button" class="kop-mini-btn" id="kopLogoResetBtn" style="display:none;">Reset</button>
+          </div>
+        </div>
+
+        <div class="kop-field">
+          <label>Logo Kanan — Opsional <span style="font-weight:500;">Satuan Pendidikan / Sekolah</span></label>
+          <div class="kop-logo-bar">
+            <img class="kop-logo-thumb" id="kopLogo2Thumb" alt="Logo Kanan" style="display:none;">
+            <span style="font-size:.75rem; color:var(--muted); flex:1;" id="kopLogo2Label">Tidak aktif (opsional: logo sekolah / Tut Wuri Handayani)</span>
+            <input type="file" id="kopLogo2File" accept="image/png,image/jpeg,image/webp" hidden>
+            <button type="button" class="kop-mini-btn" id="kopLogo2UploadBtn">Tambah Logo Kanan</button>
+            <button type="button" class="kop-mini-btn" id="kopLogo2RemoveBtn" style="display:none;">Hapus</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pratinjau & Unduh -->
+      <div class="kop-preview-col">
+        <div class="kop-paper-stage">
+          <div class="kop-paper" id="kopPaperPreview">
+            <div class="kop-letterhead" id="kopLetterheadBox">
+              <div class="kop-lh-logo">
+                <img id="kopPrevLogo" src="images/logo inhu kecil.png" alt="Lambang Daerah">
+              </div>
+              <div class="kop-lh-text">
+                <div class="kop-lh-l1" id="kopPrevL1">PEMERINTAH KABUPATEN INDRAGIRI HULU</div>
+                <div class="kop-lh-l2" id="kopPrevL2">SEKRETARIAT DAERAH</div>
+                <div class="kop-lh-l3" id="kopPrevL3" style="display:none;"></div>
+                <div class="kop-lh-addr" id="kopPrevAddr1">Jalan Lintas Timur Sumatera, Pematang Reba, Rengat Barat, Indragiri Hulu, Riau 29351</div>
+                <div class="kop-lh-addr" id="kopPrevAddr2">Laman www.inhukab.go.id, Pos-el setda@inhukab.go.id</div>
+              </div>
+              <div class="kop-lh-logo kop-lh-logo-right">
+                <img id="kopPrevLogo2" alt="Logo Kanan">
+              </div>
+            </div>
+            <div class="kop-body-skeleton" aria-hidden="true">
+              <div style="display:flex; justify-content:flex-end; margin-bottom:4px;"><div class="kop-skel-line" style="width:32%;"></div></div>
+              <div class="kop-skel-line" style="width:46%;"></div>
+              <div class="kop-skel-line" style="width:40%;"></div>
+              <div class="kop-skel-line" style="width:52%; margin-bottom:6px;"></div>
+              <div class="kop-skel-line" style="width:94%;"></div>
+              <div class="kop-skel-line" style="width:88%;"></div>
+              <div class="kop-skel-line" style="width:72%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="kop-tnd-note">
+          <b>Kepatuhan TND (Permendagri No. 1 Tahun 2023):</b> Huruf kop <b>Arial</b> dengan perbandingan Instansi : OPD tepat <b>3 : 4</b>, garis pembatas <b>tunggal hitam</b> (seragam MiniOffice), margin cetak <b>Atas 2 cm · Kiri 2,5 cm · Kanan 2 cm · Bawah 2 cm</b>, serta huruf isi surat default <b>Bookman Old Style 12 pt</b>.
+        </div>
+
+        <div class="kop-actions">
+          <button type="button" class="kop-btn-primary" id="kopDownloadDocx">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><polyline points="9 15 12 18 15 15"/></svg>
+            Unduh DOCX (Aturan TND)
+          </button>
+          <button type="button" class="kop-btn-secondary" id="kopDownloadPng">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            Unduh PNG (300 DPI)
+          </button>
+        </div>
+        <div class="kop-status" id="kopStatus" aria-live="polite"></div>
       </div>
     </div>
   </div>
@@ -2941,6 +3269,742 @@ try {
     document.getElementById('standarModalClose').addEventListener('click', closeStandarModal);
     overlay.addEventListener('click', e => { if (e.target === overlay) closeStandarModal(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') closeStandarModal(); });
+  })();
+
+  /* ===== GENERATOR KOP SURAT DINAS (TND PERMENDAGRI NO. 1 TAHUN 2023) ===== */
+  (function initKopSuratGenerator(){
+    const triggerBtn = document.getElementById('lay-kop');
+    const modal = document.getElementById('kopModal');
+    const closeBtn = document.getElementById('kopModalClose');
+    if (!triggerBtn || !modal) return;
+
+    const el = {
+      ratio: document.getElementById('kopRatio'),
+      l1Hint: document.getElementById('kopL1Hint'),
+      l2Hint: document.getElementById('kopL2Hint'),
+      l1: document.getElementById('kopLine1'),
+      l2: document.getElementById('kopLine2'),
+      l3: document.getElementById('kopLine3'),
+      alamat: document.getElementById('kopAlamat'),
+      telp: document.getElementById('kopTelp'),
+      laman: document.getElementById('kopLaman'),
+      posel: document.getElementById('kopPosel'),
+      paper: document.getElementById('kopPaper'),
+      placement: document.getElementById('kopPlacement'),
+      pngBg: document.getElementById('kopPngBg'),
+      logoFile: document.getElementById('kopLogoFile'),
+      logoUploadBtn: document.getElementById('kopLogoUploadBtn'),
+      logoResetBtn: document.getElementById('kopLogoResetBtn'),
+      logoThumb: document.getElementById('kopLogoThumb'),
+      logoLabel: document.getElementById('kopLogoLabel'),
+      logo2File: document.getElementById('kopLogo2File'),
+      logo2UploadBtn: document.getElementById('kopLogo2UploadBtn'),
+      logo2RemoveBtn: document.getElementById('kopLogo2RemoveBtn'),
+      logo2Thumb: document.getElementById('kopLogo2Thumb'),
+      logo2Label: document.getElementById('kopLogo2Label'),
+      letterheadBox: document.getElementById('kopLetterheadBox'),
+      prevLogo: document.getElementById('kopPrevLogo'),
+      prevLogo2: document.getElementById('kopPrevLogo2'),
+      prevL1: document.getElementById('kopPrevL1'),
+      prevL2: document.getElementById('kopPrevL2'),
+      prevL3: document.getElementById('kopPrevL3'),
+      prevAddr1: document.getElementById('kopPrevAddr1'),
+      prevAddr2: document.getElementById('kopPrevAddr2'),
+      btnDocx: document.getElementById('kopDownloadDocx'),
+      btnPng: document.getElementById('kopDownloadPng'),
+      status: document.getElementById('kopStatus'),
+      presets: document.getElementById('kopPresets')
+    };
+
+    const DEFAULT_LOGO = 'images/logo inhu kecil.png';
+    const topbarLogoImg = document.querySelector('.logo-mark img');
+    const FALLBACK_DATA_LOGO = topbarLogoImg && topbarLogoImg.src && topbarLogoImg.src.startsWith('data:image/')
+      ? topbarLogoImg.src
+      : DEFAULT_LOGO;
+
+    let customLogoUrl = null;
+    let rightLogoUrl = null;
+
+    const PRESETS = {
+      setda: {
+        ratio: '13.5:18',
+        l1: 'PEMERINTAH KABUPATEN INDRAGIRI HULU',
+        l2: 'SEKRETARIAT DAERAH',
+        l3: '',
+        alamat: 'Jalan Lintas Timur Sumatera, Pematang Reba, Rengat Barat, Indragiri Hulu, Riau 29351',
+        telp: '',
+        laman: 'www.inhukab.go.id',
+        posel: 'setda@inhukab.go.id'
+      },
+      dinas: {
+        ratio: '12:16',
+        l1: 'PEMERINTAH KABUPATEN INDRAGIRI HULU',
+        l2: 'DINAS KOMUNIKASI DAN INFORMATIKA',
+        l3: '',
+        alamat: 'Jalan Lintas Timur Sumatera, Pematang Reba, Rengat Barat, Indragiri Hulu, Riau 29351',
+        telp: '',
+        laman: 'www.inhukab.go.id',
+        posel: 'diskominfo@inhukab.go.id'
+      },
+      uptd: {
+        ratio: '13.5:18',
+        l1: 'PEMERINTAH KABUPATEN INDRAGIRI HULU',
+        l2: 'DINAS KESEHATAN',
+        l3: 'UPTD PUSKESMAS PEKAN HERAN',
+        alamat: 'Jalan Lintas Timur, Pekan Heran, Rengat Barat, Indragiri Hulu, Riau 29351',
+        telp: '',
+        laman: 'www.inhukab.go.id',
+        posel: 'dinkes@inhukab.go.id'
+      },
+      pendidikan: {
+        ratio: '12:16',
+        l1: 'PEMERINTAH KABUPATEN INDRAGIRI HULU',
+        l2: 'DINAS PENDIDIKAN DAN KEBUDAYAAN',
+        l3: 'SMP NEGERI 1 RENGAT BARAT',
+        alamat: 'Jalan Lintas Timur, Pematang Reba, Rengat Barat, Indragiri Hulu, Riau 29351',
+        telp: '',
+        laman: 'www.inhukab.go.id',
+        posel: 'disdikbud@inhukab.go.id'
+      },
+      kecamatan: {
+        ratio: '13.5:18',
+        l1: 'PEMERINTAH KABUPATEN INDRAGIRI HULU',
+        l2: 'KECAMATAN RENGAT BARAT',
+        l3: '',
+        alamat: 'Jalan Raya Pematang Reba, Rengat Barat, Indragiri Hulu, Riau 29351',
+        telp: '',
+        laman: 'www.inhukab.go.id',
+        posel: 'kec.rengatbarat@inhukab.go.id'
+      }
+    };
+
+    function getFormState(){
+      const ratioVal = (el.ratio && el.ratio.value) || '13.5:18';
+      const parts = ratioVal.split(':');
+      const l1Pt = parseFloat(parts[0]) || 13.5;
+      const l2Pt = parseFloat(parts[1]) || 18;
+      const l1 = (el.l1.value || '').trim().toUpperCase();
+      const l2 = (el.l2.value || '').trim().toUpperCase();
+      const l3 = (el.l3.value || '').trim().toUpperCase();
+      const alamat = (el.alamat.value || '').trim();
+      const telp = (el.telp.value || '').trim();
+      const laman = (el.laman.value || '').trim();
+      const posel = (el.posel.value || '').trim();
+      const kontakParts = [];
+      if (telp) kontakParts.push('Telepon ' + telp);
+      if (laman) kontakParts.push('Laman ' + laman);
+      if (posel) kontakParts.push('Pos-el ' + posel);
+      return {
+        l1, l2, l3, l1Pt, l2Pt, alamat,
+        kontak: kontakParts.join(', '),
+        paper: el.paper.value || 'F4',
+        placement: el.placement.value || 'header',
+        pngBg: el.pngBg.value || 'white',
+        logoSrc: customLogoUrl || DEFAULT_LOGO,
+        logo2Src: rightLogoUrl
+      };
+    }
+
+    function updatePreview(){
+      const s = getFormState();
+      const l1Label = String(s.l1Pt).replace('.', ',');
+      if (el.l1Hint) el.l1Hint.textContent = 'Arial ' + l1Label + ' pt';
+      if (el.l2Hint) el.l2Hint.textContent = 'Arial ' + s.l2Pt + ' pt Bold';
+
+      el.prevL1.textContent = s.l1 || 'PEMERINTAH KABUPATEN INDRAGIRI HULU';
+      el.prevL2.textContent = s.l2 || 'NAMA PERANGKAT DAERAH';
+
+      el.prevL1.classList.toggle('is-12', s.l1Pt <= 12);
+      el.prevL1.classList.toggle('is-15', s.l1Pt >= 15);
+      el.prevL2.classList.toggle('is-16', s.l2Pt <= 16);
+      el.prevL2.classList.toggle('is-20', s.l2Pt >= 20);
+
+      el.prevL3.textContent = s.l3;
+      el.prevL3.style.display = s.l3 ? 'block' : 'none';
+      el.prevAddr1.textContent = s.alamat;
+      el.prevAddr1.style.display = s.alamat ? 'block' : 'none';
+      el.prevAddr2.textContent = s.kontak;
+      el.prevAddr2.style.display = s.kontak ? 'block' : 'none';
+
+      if (el.letterheadBox){
+        el.letterheadBox.classList.toggle('has-right-logo', Boolean(s.logo2Src));
+      }
+      if (el.prevLogo2 && s.logo2Src){
+        el.prevLogo2.src = s.logo2Src;
+      }
+    }
+
+    function setStatus(msg){
+      if (el.status) el.status.textContent = msg;
+    }
+
+    function slugFilename(text, ext){
+      const base = (text || 'Kop_Surat_Dinas')
+        .replace(/[^a-zA-Z0-9]+/g, '_')
+        .replace(/^_+|_+$/g, '')
+        .slice(0, 48) || 'Kop_Surat_Dinas';
+      return 'Kop_Surat_' + base + '.' + ext;
+    }
+
+    function loadLogoImage(src){
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = () => reject(new Error('Gagal memuat gambar logo.'));
+        img.src = src;
+      });
+    }
+
+    async function loadSafeLogoImage(src){
+      try {
+        const img = await loadLogoImage(src);
+        const testC = document.createElement('canvas');
+        testC.width = 2; testC.height = 2;
+        testC.getContext('2d').drawImage(img, 0, 0, 2, 2);
+        testC.toDataURL('image/png');
+        return img;
+      } catch (e) {
+        if (src === DEFAULT_LOGO && FALLBACK_DATA_LOGO && FALLBACK_DATA_LOGO !== DEFAULT_LOGO){
+          return await loadLogoImage(FALLBACK_DATA_LOGO);
+        }
+        throw e;
+      }
+    }
+
+    function wrapCanvasText(ctx, text, maxWidth){
+      if (!text) return [];
+      const words = text.split(/\s+/);
+      const lines = [];
+      let current = words[0] || '';
+      for (let i = 1; i < words.length; i++){
+        const candidate = current + ' ' + words[i];
+        if (ctx.measureText(candidate).width <= maxWidth){
+          current = candidate;
+        } else {
+          lines.push(current);
+          current = words[i];
+        }
+      }
+      if (current) lines.push(current);
+      return lines;
+    }
+
+    function triggerDownload(blob, filename){
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+    }
+
+    /* ----- EXPORT PNG (300 DPI) ----- */
+    async function exportPng(){
+      const s = getFormState();
+      setStatus('Menyiapkan gambar PNG resolusi tinggi…');
+      try {
+        const img1 = await loadSafeLogoImage(s.logoSrc);
+        const img2 = s.logo2Src ? await loadSafeLogoImage(s.logo2Src) : null;
+        const width = 2008;
+        const padX = 56;
+        const padTop = 44;
+        const logoBoxW = 280;
+        const gap = 34;
+        const textAreaX = padX + logoBoxW + gap;
+        const textAreaW = img2
+          ? (width - padX * 2 - logoBoxW * 2 - gap * 2)
+          : (width - textAreaX - padX);
+        const textCenterX = textAreaX + textAreaW / 2;
+
+        const measureCanvas = document.createElement('canvas');
+        const mctx = measureCanvas.getContext('2d');
+        const ptToPx = pt => Math.round(pt * 300 / 72);
+
+        const blocks = [];
+        if (s.l1){
+          const px1 = ptToPx(s.l1Pt);
+          mctx.font = '400 ' + px1 + 'px Arial, Helvetica, sans-serif';
+          wrapCanvasText(mctx, s.l1, textAreaW).forEach(line => blocks.push({ text: line, font: mctx.font, lead: Math.round(px1 * 1.22) }));
+        }
+        if (s.l2){
+          const px2 = ptToPx(s.l2Pt);
+          mctx.font = '700 ' + px2 + 'px Arial, Helvetica, sans-serif';
+          wrapCanvasText(mctx, s.l2, textAreaW).forEach(line => blocks.push({ text: line, font: mctx.font, lead: Math.round(px2 * 1.18) }));
+        }
+        if (s.l3){
+          const px3 = ptToPx(14);
+          mctx.font = '700 ' + px3 + 'px Arial, Helvetica, sans-serif';
+          wrapCanvasText(mctx, s.l3, textAreaW).forEach(line => blocks.push({ text: line, font: mctx.font, lead: Math.round(px3 * 1.2) }));
+        }
+        if (s.alamat){
+          const pxA = ptToPx(10);
+          mctx.font = '400 ' + pxA + 'px Arial, Helvetica, sans-serif';
+          wrapCanvasText(mctx, s.alamat, textAreaW).forEach((line, idx) => blocks.push({ text: line, font: mctx.font, lead: Math.round(pxA * 1.3), gapBefore: idx === 0 ? 12 : 0 }));
+        }
+        if (s.kontak){
+          const pxK = ptToPx(10);
+          mctx.font = '400 ' + pxK + 'px Arial, Helvetica, sans-serif';
+          wrapCanvasText(mctx, s.kontak, textAreaW).forEach(line => blocks.push({ text: line, font: mctx.font, lead: Math.round(pxK * 1.3) }));
+        }
+
+        const totalTextH = blocks.reduce((acc, b) => acc + b.lead + (b.gapBefore || 0), 0);
+        const contentH = Math.max(290, totalTextH);
+        const ruleY = padTop + contentH + 28;
+        const height = ruleY + 46;
+
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+
+        if (s.pngBg === 'white'){
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, width, height);
+        }
+
+        function drawLogoInBox(img, boxLeft){
+          const maxLogoW = 248;
+          const maxLogoH = Math.min(285, contentH);
+          const ratio = Math.min(maxLogoW / img.naturalWidth, maxLogoH / img.naturalHeight);
+          const drawW = Math.round(img.naturalWidth * ratio);
+          const drawH = Math.round(img.naturalHeight * ratio);
+          const lx = boxLeft + Math.round((logoBoxW - drawW) / 2);
+          const ly = padTop + Math.round((contentH - drawH) / 2);
+          ctx.drawImage(img, lx, ly, drawW, drawH);
+        }
+
+        drawLogoInBox(img1, padX);
+        if (img2) drawLogoInBox(img2, width - padX - logoBoxW);
+
+        ctx.fillStyle = '#000000';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        let curY = padTop + Math.round((contentH - totalTextH) / 2);
+        blocks.forEach(b => {
+          if (b.gapBefore) curY += b.gapBefore;
+          ctx.font = b.font;
+          ctx.fillText(b.text, textCenterX, curY + b.lead / 2);
+          curY += b.lead;
+        });
+
+        ctx.fillStyle = '#000000';
+        ctx.fillRect(padX, ruleY, width - padX * 2, 10);
+
+        const blob = await new Promise((res, rej) => canvas.toBlob(b => b ? res(b) : rej(new Error('Canvas kosong')), 'image/png'));
+        const fname = slugFilename(s.l3 || s.l2, 'png');
+        triggerDownload(blob, fname);
+        setStatus('Berhasil mengunduh ' + fname + ' (' + width + '×' + height + ' px).');
+      } catch (err) {
+        setStatus('Gagal membuat PNG: ' + err.message);
+      }
+    }
+
+    /* ----- EXPORT DOCX (OOXML STANDAR PERMENDAGRI 1/2023) ----- */
+    function escapeXml(str){
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&apos;');
+    }
+
+    function computeCrc32(bytes){
+      let crc = 0xFFFFFFFF;
+      for (let i = 0; i < bytes.length; i++){
+        crc ^= bytes[i];
+        for (let bit = 0; bit < 8; bit++){
+          crc = (crc >>> 1) ^ (0xEDB88320 & -(crc & 1));
+        }
+      }
+      return (crc ^ 0xFFFFFFFF) >>> 0;
+    }
+
+    function buildStoredZip(entries){
+      const encoder = new TextEncoder();
+      const localParts = [];
+      const centralParts = [];
+      let offset = 0;
+
+      entries.forEach(entry => {
+        const nameBytes = encoder.encode(entry.name);
+        const dataBytes = entry.data instanceof Uint8Array ? entry.data : encoder.encode(entry.data);
+        const crc = computeCrc32(dataBytes);
+        const size = dataBytes.length;
+
+        const lh = new ArrayBuffer(30 + nameBytes.length);
+        const lv = new DataView(lh);
+        lv.setUint32(0, 0x04034b50, true);
+        lv.setUint16(4, 20, true);
+        lv.setUint16(6, 0, true);
+        lv.setUint16(8, 0, true);
+        lv.setUint16(10, 0, true);
+        lv.setUint16(12, 0x5621, true);
+        lv.setUint32(14, crc, true);
+        lv.setUint32(18, size, true);
+        lv.setUint32(22, size, true);
+        lv.setUint16(26, nameBytes.length, true);
+        lv.setUint16(28, 0, true);
+        new Uint8Array(lh, 30).set(nameBytes);
+        localParts.push(new Uint8Array(lh), dataBytes);
+
+        const ch = new ArrayBuffer(46 + nameBytes.length);
+        const cv = new DataView(ch);
+        cv.setUint32(0, 0x02014b50, true);
+        cv.setUint16(4, 20, true);
+        cv.setUint16(6, 20, true);
+        cv.setUint16(8, 0, true);
+        cv.setUint16(10, 0, true);
+        cv.setUint16(12, 0, true);
+        cv.setUint16(14, 0x5621, true);
+        cv.setUint32(16, crc, true);
+        cv.setUint32(20, size, true);
+        cv.setUint32(24, size, true);
+        cv.setUint16(28, nameBytes.length, true);
+        cv.setUint16(30, 0, true);
+        cv.setUint16(32, 0, true);
+        cv.setUint16(34, 0, true);
+        cv.setUint16(36, 0, true);
+        cv.setUint32(38, 0, true);
+        cv.setUint32(42, offset, true);
+        new Uint8Array(ch, 46).set(nameBytes);
+        centralParts.push(new Uint8Array(ch));
+
+        offset += lh.byteLength + size;
+      });
+
+      const centralSize = centralParts.reduce((sum, p) => sum + p.byteLength, 0);
+      const eocd = new ArrayBuffer(22);
+      const ev = new DataView(eocd);
+      ev.setUint32(0, 0x06054b50, true);
+      ev.setUint16(4, 0, true);
+      ev.setUint16(6, 0, true);
+      ev.setUint16(8, entries.length, true);
+      ev.setUint16(10, entries.length, true);
+      ev.setUint32(12, centralSize, true);
+      ev.setUint32(16, offset, true);
+      ev.setUint16(20, 0, true);
+
+      return new Blob([...localParts, ...centralParts, new Uint8Array(eocd)], {
+        type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+      });
+    }
+
+    async function imageToPngBytes(src){
+      const img = await loadSafeLogoImage(src);
+      const c = document.createElement('canvas');
+      c.width = img.naturalWidth;
+      c.height = img.naturalHeight;
+      c.getContext('2d').drawImage(img, 0, 0);
+      const blob = await new Promise((res, rej) => c.toBlob(b => b ? res(b) : rej(new Error('Gagal mengonversi logo ke PNG')), 'image/png'));
+      const buf = await blob.arrayBuffer();
+      return { bytes: new Uint8Array(buf), width: img.naturalWidth, height: img.naturalHeight };
+    }
+
+    function buildInlineLogoXml(imgInfo, imgRelId, docPrId, imgName){
+      const maxEmuW = 774000;
+      const maxEmuH = 864000;
+      const scale = Math.min(maxEmuW / imgInfo.width, maxEmuH / imgInfo.height);
+      const cx = Math.round(imgInfo.width * scale);
+      const cy = Math.round(imgInfo.height * scale);
+
+      return '<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:before="0" w:after="0"/></w:pPr>' +
+        '<w:r><w:drawing>' +
+        '<wp:inline distT="0" distB="0" distL="0" distR="0">' +
+        '<wp:extent cx="' + cx + '" cy="' + cy + '"/>' +
+        '<wp:effectExtent l="0" t="0" r="0" b="0"/>' +
+        '<wp:docPr id="' + docPrId + '" name="' + escapeXml(imgName) + '"/>' +
+        '<wp:cNvGraphicFramePr><a:graphicFrameLocks xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" noChangeAspect="1"/></wp:cNvGraphicFramePr>' +
+        '<a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">' +
+        '<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">' +
+        '<pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">' +
+        '<pic:nvPicPr><pic:cNvPr id="' + docPrId + '" name="' + escapeXml(imgName) + '"/><pic:cNvPicPr/></pic:nvPicPr>' +
+        '<pic:blipFill><a:blip r:embed="' + imgRelId + '"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>' +
+        '<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="' + cx + '" cy="' + cy + '"/></a:xfrm>' +
+        '<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>' +
+        '</pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>';
+    }
+
+    function buildKopTableXml(state, img1Info, img1RelId, img2Info, img2RelId, contentWidthTwips){
+      const logoCellW = 1440;
+      const hasRight = Boolean(img2Info && img2RelId);
+      const textCellW = hasRight ? (contentWidthTwips - logoCellW * 2) : (contentWidthTwips - logoCellW);
+
+      function pRun(text, halfPts, bold, spaceBefore){
+        if (!text) return '';
+        const sz = Math.round(halfPts);
+        return '<w:p>' +
+          '<w:pPr><w:jc w:val="center"/><w:spacing w:before="' + (spaceBefore || 0) + '" w:after="0" w:line="240" w:lineRule="auto"/></w:pPr>' +
+          '<w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>' +
+          (bold ? '<w:b/>' : '') +
+          '<w:color w:val="000000"/><w:sz w:val="' + sz + '"/><w:szCs w:val="' + sz + '"/></w:rPr>' +
+          '<w:t xml:space="preserve">' + escapeXml(text) + '</w:t></w:r></w:p>';
+      }
+
+      const leftLogoXml = buildInlineLogoXml(img1Info, img1RelId, 1, 'logo-kiri.png');
+      const rightLogoXml = hasRight ? buildInlineLogoXml(img2Info, img2RelId, 2, 'logo-kanan.png') : '';
+
+      const textParas = [
+        pRun(state.l1, state.l1Pt * 2, false, 0),
+        pRun(state.l2, state.l2Pt * 2, true, 0),
+        pRun(state.l3, 28, true, 0),
+        pRun(state.alamat, 20, false, 40),
+        pRun(state.kontak, 20, false, 0)
+      ].filter(Boolean).join('');
+
+      const tblGrid = '<w:tblGrid><w:gridCol w:w="' + logoCellW + '"/><w:gridCol w:w="' + textCellW + '"/>' +
+        (hasRight ? '<w:gridCol w:w="' + logoCellW + '"/>' : '') + '</w:tblGrid>';
+
+      const rightCell = hasRight
+        ? '<w:tc><w:tcPr><w:tcW w:w="' + logoCellW + '" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr>' + rightLogoXml + '</w:tc>'
+        : '';
+
+      return '<w:tbl>' +
+        '<w:tblPr>' +
+          '<w:tblW w:w="' + contentWidthTwips + '" w:type="dxa"/>' +
+          '<w:tblLayout w:type="fixed"/>' +
+          '<w:tblBorders>' +
+            '<w:top w:val="none" w:sz="0" w:space="0" w:color="auto"/>' +
+            '<w:left w:val="none" w:sz="0" w:space="0" w:color="auto"/>' +
+            '<w:right w:val="none" w:sz="0" w:space="0" w:color="auto"/>' +
+            '<w:insideH w:val="none" w:sz="0" w:space="0" w:color="auto"/>' +
+            '<w:insideV w:val="none" w:sz="0" w:space="0" w:color="auto"/>' +
+            '<w:bottom w:val="single" w:sz="18" w:space="0" w:color="000000"/>' +
+          '</w:tblBorders>' +
+          '<w:tblCellMar>' +
+            '<w:top w:w="20" w:type="dxa"/><w:left w:w="40" w:type="dxa"/>' +
+            '<w:bottom w:w="100" w:type="dxa"/><w:right w:w="40" w:type="dxa"/>' +
+          '</w:tblCellMar>' +
+        '</w:tblPr>' +
+        tblGrid +
+        '<w:tr>' +
+          '<w:tc><w:tcPr><w:tcW w:w="' + logoCellW + '" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr>' + leftLogoXml + '</w:tc>' +
+          '<w:tc><w:tcPr><w:tcW w:w="' + textCellW + '" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr>' + textParas + '</w:tc>' +
+          rightCell +
+        '</w:tr></w:tbl>';
+    }
+
+    async function exportDocx(){
+      const s = getFormState();
+      setStatus('Menyusun dokumen DOCX sesuai Permendagri No. 1 Tahun 2023…');
+      try {
+        const img1Info = await imageToPngBytes(s.logoSrc);
+        const img2Info = s.logo2Src ? await imageToPngBytes(s.logo2Src) : null;
+        const isF4 = s.paper === 'F4';
+        const pgW = isF4 ? 12189 : 11906;
+        const pgH = isF4 ? 18709 : 16838;
+        const marTop = 1134, marBottom = 1134, marLeft = 1417, marRight = 1134;
+        const contentW = pgW - marLeft - marRight;
+        const inHeader = s.placement === 'header';
+
+        const nsW = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" ' +
+                    'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" ' +
+                    'xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" ' +
+                    'xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" ' +
+                    'xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"';
+
+        const img1RelId = inHeader ? 'rId1' : 'rId2';
+        const img2RelId = img2Info ? (inHeader ? 'rId2' : 'rId3') : null;
+        const kopTable = buildKopTableXml(s, img1Info, img1RelId, img2Info, img2RelId, contentW);
+
+        const stylesXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+          '<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">' +
+          '<w:docDefaults><w:rPrDefault><w:rPr>' +
+          '<w:rFonts w:ascii="Bookman Old Style" w:hAnsi="Bookman Old Style" w:cs="Bookman Old Style"/>' +
+          '<w:color w:val="000000"/><w:sz w:val="24"/><w:szCs w:val="24"/>' +
+          '</w:rPr></w:rPrDefault>' +
+          '<w:pPrDefault><w:pPr><w:spacing w:after="120" w:line="276" w:lineRule="auto"/></w:pPr></w:pPrDefault>' +
+          '</w:docDefaults>' +
+          '<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style>' +
+          '</w:styles>';
+
+        const sectPrXml = '<w:sectPr>' +
+          (inHeader ? '<w:headerReference w:type="first" r:id="rId2"/><w:titlePg/>' : '') +
+          '<w:pgSz w:w="' + pgW + '" w:h="' + pgH + '"/>' +
+          '<w:pgMar w:top="' + marTop + '" w:right="' + marRight + '" w:bottom="' + marBottom + '" w:left="' + marLeft + '" w:header="567" w:footer="567" w:gutter="0"/>' +
+          '</w:sectPr>';
+
+        const bodyContent = inHeader
+          ? '<w:p><w:r><w:t></w:t></w:r></w:p>'
+          : kopTable + '<w:p><w:pPr><w:spacing w:before="180" w:after="0"/></w:pPr><w:r><w:t></w:t></w:r></w:p>';
+
+        const documentXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+          '<w:document ' + nsW + '><w:body>' + bodyContent + sectPrXml + '</w:body></w:document>';
+
+        const contentTypesXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+          '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+          '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+          '<Default Extension="xml" ContentType="application/xml"/>' +
+          '<Default Extension="png" ContentType="image/png"/>' +
+          '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>' +
+          '<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>' +
+          (inHeader ? '<Override PartName="/word/header1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml"/>' : '') +
+          '</Types>';
+
+        const rootRelsXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+          '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+          '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>' +
+          '</Relationships>';
+
+        let docRelsBody = '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>';
+        if (inHeader){
+          docRelsBody += '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/header" Target="header1.xml"/>';
+        } else {
+          docRelsBody += '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/logo1.png"/>';
+          if (img2Info){
+            docRelsBody += '<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/logo2.png"/>';
+          }
+        }
+        const docRelsXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+          '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' + docRelsBody + '</Relationships>';
+
+        const entries = [
+          { name: '[Content_Types].xml', data: contentTypesXml },
+          { name: '_rels/.rels', data: rootRelsXml },
+          { name: 'word/document.xml', data: documentXml },
+          { name: 'word/styles.xml', data: stylesXml },
+          { name: 'word/_rels/document.xml.rels', data: docRelsXml },
+          { name: 'word/media/logo1.png', data: img1Info.bytes }
+        ];
+        if (img2Info){
+          entries.push({ name: 'word/media/logo2.png', data: img2Info.bytes });
+        }
+
+        if (inHeader){
+          const headerXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+            '<w:hdr ' + nsW + '>' + kopTable + '<w:p><w:pPr><w:spacing w:before="0" w:after="0"/></w:pPr></w:p></w:hdr>';
+          let hdrRelsBody = '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/logo1.png"/>';
+          if (img2Info){
+            hdrRelsBody += '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/logo2.png"/>';
+          }
+          const headerRelsXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+            '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' + hdrRelsBody + '</Relationships>';
+          entries.push({ name: 'word/header1.xml', data: headerXml });
+          entries.push({ name: 'word/_rels/header1.xml.rels', data: headerRelsXml });
+        }
+
+        const blob = buildStoredZip(entries);
+        const fname = slugFilename(s.l3 || s.l2, 'docx');
+        triggerDownload(blob, fname);
+        setStatus('Berhasil mengunduh ' + fname + ' (' + s.paper + ', ' + (inHeader ? 'Header Hal. 1' : 'Badan Dokumen') + (img2Info ? ', 2 Logo' : '') + ').');
+      } catch (err) {
+        setStatus('Gagal membuat DOCX: ' + err.message);
+      }
+    }
+
+    function openKopModal(){
+      updatePreview();
+      setStatus('');
+      if (!modal.open){
+        if (typeof modal.showModal === 'function') modal.showModal();
+        else modal.setAttribute('open', '');
+      }
+    }
+
+    function closeKopModal(){
+      if (modal.open){
+        if (typeof modal.close === 'function') modal.close();
+        else modal.removeAttribute('open');
+      }
+    }
+
+    triggerBtn.addEventListener('click', openKopModal);
+    if (closeBtn) closeBtn.addEventListener('click', closeKopModal);
+    modal.addEventListener('click', e => {
+      if (e.target === modal) closeKopModal();
+    });
+
+    [el.ratio, el.l1, el.l2, el.l3, el.alamat, el.telp, el.laman, el.posel].forEach(inp => {
+      if (!inp) return;
+      inp.addEventListener('input', updatePreview);
+      inp.addEventListener('change', updatePreview);
+    });
+
+    if (el.presets){
+      el.presets.addEventListener('click', e => {
+        const btn = e.target.closest('.kop-preset-btn');
+        if (!btn) return;
+        const p = PRESETS[btn.dataset.preset];
+        if (!p) return;
+        el.presets.querySelectorAll('.kop-preset-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        if (el.ratio && p.ratio) el.ratio.value = p.ratio;
+        el.l1.value = p.l1;
+        el.l2.value = p.l2;
+        el.l3.value = p.l3;
+        el.alamat.value = p.alamat;
+        el.telp.value = p.telp;
+        el.laman.value = p.laman;
+        el.posel.value = p.posel;
+        updatePreview();
+        setStatus('');
+      });
+    }
+
+    if (el.logoUploadBtn && el.logoFile){
+      el.logoUploadBtn.addEventListener('click', () => el.logoFile.click());
+      el.logoFile.addEventListener('change', () => {
+        const file = el.logoFile.files && el.logoFile.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          customLogoUrl = ev.target.result;
+          el.logoThumb.src = customLogoUrl;
+          el.prevLogo.src = customLogoUrl;
+          el.logoLabel.textContent = 'Logo kustom: ' + file.name;
+          el.logoResetBtn.style.display = 'inline-block';
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    if (el.logoResetBtn){
+      el.logoResetBtn.addEventListener('click', () => {
+        customLogoUrl = null;
+        el.logoFile.value = '';
+        el.logoThumb.src = DEFAULT_LOGO;
+        el.prevLogo.src = DEFAULT_LOGO;
+        el.logoLabel.textContent = 'Default: Lambang Kab. Indragiri Hulu';
+        el.logoResetBtn.style.display = 'none';
+      });
+    }
+
+    if (el.logo2UploadBtn && el.logo2File){
+      el.logo2UploadBtn.addEventListener('click', () => el.logo2File.click());
+      el.logo2File.addEventListener('change', () => {
+        const file = el.logo2File.files && el.logo2File.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          rightLogoUrl = ev.target.result;
+          el.logo2Thumb.src = rightLogoUrl;
+          el.logo2Thumb.style.display = 'block';
+          el.logo2Label.textContent = 'Logo kanan: ' + file.name;
+          el.logo2RemoveBtn.style.display = 'inline-block';
+          updatePreview();
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    if (el.logo2RemoveBtn){
+      el.logo2RemoveBtn.addEventListener('click', () => {
+        rightLogoUrl = null;
+        el.logo2File.value = '';
+        el.logo2Thumb.style.display = 'none';
+        el.logo2Thumb.removeAttribute('src');
+        el.logo2Label.textContent = 'Tidak aktif (opsional: logo sekolah / Tut Wuri Handayani)';
+        el.logo2RemoveBtn.style.display = 'none';
+        updatePreview();
+      });
+    }
+
+    if (el.btnDocx) el.btnDocx.addEventListener('click', exportDocx);
+    if (el.btnPng) el.btnPng.addEventListener('click', exportPng);
+
+    updatePreview();
   })();
 </script>
 
